@@ -1,0 +1,7248 @@
+{
+ "adapter": "models/planner-lora-v1/epoch3",
+ "summary": {
+  "base": {
+   "dishes": {
+    "precision": 0.784,
+    "recall": 0.75,
+    "f1": 0.767,
+    "pred": 37,
+    "gold": 40
+   },
+   "exclude": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0,
+    "pred": 5,
+    "gold": 4
+   },
+   "filters": {
+    "precision": 0.889,
+    "recall": 0.649,
+    "f1": 0.75,
+    "pred": 54,
+    "gold": 74
+   },
+   "filters_exact_match_rate": 0.63,
+   "json_ok_rate": 1.0,
+   "avg_concepts": 1.08
+  },
+  "lora": {
+   "dishes": {
+    "precision": 0.86,
+    "recall": 0.9,
+    "f1": 0.88,
+    "pred": 43,
+    "gold": 40
+   },
+   "exclude": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0,
+    "pred": 4,
+    "gold": 4
+   },
+   "filters": {
+    "precision": 0.871,
+    "recall": 0.824,
+    "f1": 0.847,
+    "pred": 70,
+    "gold": 74
+   },
+   "filters_exact_match_rate": 0.781,
+   "json_ok_rate": 1.0,
+   "avg_concepts": 0.81
+  }
+ },
+ "rows": {
+  "base": [
+   {
+    "id": "p01_01",
+    "input": "운동 끝났는데 단백질 많고 지방 적은 음식 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "high"
+      },
+      {
+       "field": "fat",
+       "op": "eq",
+       "value": "low"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "운동 후에 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "high",
+       "evidence": "단백질 많고",
+       "evidence_check": 3.0
+      },
+      {
+       "field": "fat",
+       "op": "eq",
+       "value": "low",
+       "evidence": "지방 적은",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "운동 후",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "protein",
+      "fat",
+      "운동 후"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p01_08",
+    "input": "운동 전에 기름기 적고 부담 없는 식사가 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      },
+      {
+       "field": "fatty",
+       "op": "max",
+       "value": 2
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "fatty",
+       "op": "max",
+       "value": 1,
+       "evidence": "기름기 적고",
+       "evidence_check": 2.999
+      }
+     ],
+     "concepts": [
+      {
+       "text": "운동 전 식사",
+       "weight": 3
+      },
+      {
+       "text": "소화가 잘 되는",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "fatty",
+      "protein",
+      "소화가 잘 되는",
+      "운동 전 식사"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "protein",
+        "op": "eq",
+        "value": "med",
+        "evidence": "부담 없는 식사",
+        "evidence_check": 0.0
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p03_02",
+    "input": "양은 적어도 칼로리랑 영양이 풍부한 음식 추천해 줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "kcal",
+       "op": "eq",
+       "value": "high"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "양이 적은",
+       "weight": 2
+      },
+      {
+       "text": "영양 균형이 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "양은 적어도",
+       "weight": 2
+      },
+      {
+       "text": "영양이 풍부한",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts",
+      "filters"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "kcal",
+        "op": "max",
+        "value": 0,
+        "evidence": "칼로리랑"
+       },
+       "reason": "형식 오류"
+      },
+      {
+       "filter": {
+        "field": "protein",
+        "op": "eq",
+        "value": "high",
+        "evidence": "영양이 풍부한",
+        "evidence_check": 0.5
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      },
+      {
+       "filter": {
+        "field": "carb",
+        "op": "eq",
+        "value": "high",
+        "evidence": "영양이 풍부한",
+        "evidence_check": 0.0
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p03_04",
+    "input": "체중을 늘리고 싶어서 고열량 간식을 찾는 중이야.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "snack"
+      },
+      {
+       "field": "kcal",
+       "op": "eq",
+       "value": "high"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "체중을 늘리기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "snack",
+       "evidence": "간식",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "체중 증가",
+       "weight": 3
+      },
+      {
+       "text": "간식",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "kcal",
+      "food_type",
+      "체중 증가",
+      "간식"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "kcal",
+        "op": "max",
+        "value": 5,
+        "evidence": "고열량"
+       },
+       "reason": "형식 오류"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p03_10",
+    "input": "살찌고 싶지만 너무 기름진 건 먹기 힘들어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "fatty",
+       "op": "max",
+       "value": 2
+      }
+     ],
+     "concepts": [
+      {
+       "text": "열량이 높은",
+       "weight": 2
+      },
+      {
+       "text": "체중을 늘리기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "fatty",
+       "op": "max",
+       "value": 2,
+       "evidence": "기름진 건 먹기 힘들어",
+       "evidence_check": 2.905
+      }
+     ],
+     "concepts": [
+      {
+       "text": "살찌고 싶지만 기름진 음식은 피해야 해",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p05_03",
+    "input": "옛날 집에서 해 먹던 구수한 음식이 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "고소한 풍미",
+       "weight": 2
+      },
+      {
+       "text": "집밥 같은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "구수한",
+       "weight": 2
+      },
+      {
+       "text": "옛날 집에서 해 먹던",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p05_05",
+    "input": "맵지 않은 죽이 속에 잘 들어갈 것 같아.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "죽",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "죽",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1,
+       "evidence": "맵지 않은",
+       "evidence_check": 2.628
+      }
+     ],
+     "concepts": [
+      {
+       "text": "속에 잘 들어갈 것 같아",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts",
+      "dishes"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "broth",
+        "op": "eq",
+        "value": "brothy",
+        "evidence": "죽이",
+        "evidence_check": 0.004
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p05_10",
+    "input": "치아가 불편하니 바삭한 튀김은 말고.",
+    "gold": {
+     "dishes": [],
+     "exclude": [
+      "바삭한 음식"
+     ],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "씹기 편한",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [
+      "튀김"
+     ],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "치아가 불편하니",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts",
+      "exclude"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p06_01",
+    "input": "몸살 기운이 있는데 따뜻하고 소화 잘되는 음식 없을까?",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "소화가 잘되는",
+       "weight": 2
+      },
+      {
+       "text": "몸살 기운에 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "따뜻하고 소화 잘되는 음식",
+       "weight": 3
+      },
+      {
+       "text": "몸살 기운",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p06_02",
+    "input": "목이 아파서 삼키기 편한 음식 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "부드러운",
+       "weight": 2
+      },
+      {
+       "text": "삼키기 편한",
+       "weight": 2
+      },
+      {
+       "text": "목이 아플 때 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "목이 아파서 삼키기 편한 음식",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p07_01",
+    "input": "영양소 골고루 들어간 균형 잡힌 식사 하고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "영양 균형이 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "영양소 골고루 들어간 균형 잡힌 식사",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p07_02",
+    "input": "채소도 많고 단백질도 적당한 음식 없을까?",
+    "gold": {
+     "dishes": [
+      {
+       "text": "채소",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "med"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "채소가 많은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "med",
+       "evidence": "단백질도 적당한",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "채소가 풍부한",
+       "weight": 2
+      },
+      {
+       "text": "단백질이 적당한",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "protein",
+      "carb"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "carb",
+        "op": "eq",
+        "value": "med",
+        "evidence": "채소도 많고",
+        "evidence_check": 0.0
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p07_05",
+    "input": "채소가 들어간 밥에 단백질도 같이 챙기고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "밥",
+       "type": "dish"
+      },
+      {
+       "text": "채소",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "단백질이 높은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "채소",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "high",
+       "evidence": "단백질도 같이 챙기고 싶어",
+       "evidence_check": 2.996
+      }
+     ],
+     "concepts": [
+      {
+       "text": "채소와 단백질을 함께 포함한 밥",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "protein",
+      "ingredient"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p07_08",
+    "input": "여러 재료가 골고루 들어간 포케가 좋겠어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "포케",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "재료가 다양한",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "포케",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "none",
+       "evidence": "포케",
+       "evidence_check": 2.99
+      }
+     ],
+     "concepts": [
+      {
+       "text": "다양한 재료가 골고루 들어감",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts",
+      "filters",
+      "dishes"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p08_01",
+    "input": "아 진짜 오늘 너무 짜증 나. 매운 거 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [
+      {
+       "text": "스트레스 풀리는",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3,
+       "evidence": "매운 거 먹고 싶어",
+       "evidence_check": 2.987
+      }
+     ],
+     "concepts": [
+      {
+       "text": "짜증 나",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p09_01",
+    "input": "실험 끝나고 먹을 건데 빨리 나오고 든든한 거 추천해 줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "빨리 나오는",
+       "weight": 2
+      },
+      {
+       "text": "포만감이 높은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "빨리 나오고",
+       "weight": 2
+      },
+      {
+       "text": "든든한 거",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p11_02",
+    "input": "퇴근했는데 너무 피곤해서 맛있는 거 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "피곤할 때 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": "원하는 음식이나 맛"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "포만감",
+       "weight": 2
+      },
+      {
+       "text": "건강",
+       "weight": 1
+      }
+     ],
+     "priority": [
+      "포만감"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p11_06",
+    "input": "퇴근 후엔 맵지 않은 저녁이 좋겠다.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1,
+       "evidence": "맵지 않은",
+       "evidence_check": 2.628
+      }
+     ],
+     "concepts": [
+      {
+       "text": "퇴근 후 저녁",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p13_05",
+    "input": "설거지하기 싫어서 포장해서 바로 먹을 김밥.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "김밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "포장하기 좋은",
+       "weight": 2
+      },
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "김밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "포장해서 바로 먹을 수 있는",
+       "weight": 2
+      },
+      {
+       "text": "설거지하기 싫은",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "포장해서 바로 먹을 수 있는",
+      "설거지하기 싫은"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p14_01",
+    "input": "어제 술 너무 많이 마셨는데 속 풀리는 거 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "속이 편한",
+       "weight": 2
+      },
+      {
+       "text": "해장에 좋은",
+       "weight": 2
+      }
+     ],
+     "question": "원하는 음식이나 맛"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "속 풀리는 거",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p15_03",
+    "input": "흔하지 않으면서 재료의 조화가 좋은 음식 추천해 줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "흔하지 않은",
+       "weight": 2
+      },
+      {
+       "text": "재료의 조화가 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "재료의 조화가 좋은",
+       "weight": 3
+      },
+      {
+       "text": "흔하지 않은",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p16_03",
+    "input": "떡볶이 먹고 싶은데 달달하고 순한 맛이면 좋겠어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "떡볶이",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "떡볶이",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3,
+       "evidence": "달달하고",
+       "evidence_check": 2.995
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1,
+       "evidence": "순한 맛이면",
+       "evidence_check": 2.609
+      }
+     ],
+     "concepts": [
+      {
+       "text": "달달하고 순한 맛",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "sweet",
+      "spicy",
+      "sweet",
+      "spicy"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p17_02",
+    "input": "그냥 매운 게 아니라 얼얼하고 중독성 있는 맛이 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [
+      {
+       "text": "얼얼한 풍미",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3,
+       "evidence": "매운 게",
+       "evidence_check": 2.102
+      },
+      {
+       "field": "umami",
+       "op": "min",
+       "value": 3,
+       "evidence": "중독성 있는 맛",
+       "evidence_check": 1.86
+      }
+     ],
+     "concepts": [
+      {
+       "text": "얼얼한 맛",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "spicy",
+      "umami",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p19_05",
+    "input": "야근하면서 차가운 커피를 마실래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold",
+       "evidence": "차가운",
+       "evidence_check": 3.0
+      },
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage",
+       "evidence": "커피",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "야근 중",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p19_07",
+    "input": "야식은 먹어야겠지만 너무 맵지 않았으면.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "야식으로 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "야식",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "spicy",
+        "op": "max",
+        "value": 1,
+        "evidence": "너무 맵지 않았으면",
+        "evidence_check": 1.453
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p19_09",
+    "input": "새벽 회의가 있어서 달지 않은 따뜻한 커피를 원해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      },
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "회의 전에 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1,
+       "evidence": "달지 않은",
+       "evidence_check": 2.982
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot",
+       "evidence": "따뜻한",
+       "evidence_check": 3.0
+      },
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage",
+       "evidence": "커피",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "새벽 회의",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p19_10",
+    "input": "개발 작업 중이라 식사할 시간이 부족해.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "빨리 나오는",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "시간이 부족하다",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "시간이 부족하다"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p20_01",
+    "input": "7천 원으로 최대한 배부르게 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "price_krw",
+       "op": "max",
+       "value": 7000
+      }
+     ],
+     "concepts": [
+      {
+       "text": "포만감이 높은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "price_krw",
+       "op": "max",
+       "value": 7000,
+       "evidence": "7천 원으로"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "포만감",
+       "weight": 3
+      },
+      {
+       "text": "가성비",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "price_krw",
+      "protein",
+      "carb"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "protein",
+        "op": "eq",
+        "value": "high",
+        "evidence": "최대한 배부르게",
+        "evidence_check": 0.0
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      },
+      {
+       "filter": {
+        "field": "carb",
+        "op": "eq",
+        "value": "high",
+        "evidence": "최대한 배부르게",
+        "evidence_check": 0.0
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p21_06",
+    "input": "작은 도시락을 혼자 먹고 싶다.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "도시락",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "양이 적은",
+       "weight": 2
+      },
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "혼자 먹을 수 있는 양",
+       "weight": 2
+      },
+      {
+       "text": "소형 또는 소량",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p21_07",
+    "input": "혼자 먹을 수 있는 파스타 한 접시.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "파스타",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "파스타",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "혼자 먹을 수 있는",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts",
+      "dishes"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p21_08",
+    "input": "혼밥이라 나눠 먹는 세트는 필요 없어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [
+      "세트"
+     ],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "혼밥",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p22_06",
+    "input": "두 명 모두 매운 국물이 당겨.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      },
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3,
+       "evidence": "매운",
+       "evidence_check": 2.997
+      },
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy",
+       "evidence": "국물",
+       "evidence_check": 2.293
+      }
+     ],
+     "concepts": [
+      {
+       "text": "두 명 모두",
+       "weight": 2
+      },
+      {
+       "text": "당겨",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p22_10",
+    "input": "친구와 먹을 바삭한 사이드 하나 골라줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "side"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      },
+      {
+       "text": "친구와 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "사이드",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "side",
+       "evidence": "사이드",
+       "evidence_check": 2.999
+      }
+     ],
+     "concepts": [
+      {
+       "text": "친구와 함께 먹을 음식",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "food_type",
+      "fatty",
+      "concepts"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "fatty",
+        "op": "max",
+        "value": 3,
+        "evidence": "바삭한",
+        "evidence_check": 0.096
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p25_03",
+    "input": "부모님과 같이 먹을 안 매운 보쌈을 골라줘.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "보쌈",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "부모님과 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "보쌈",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1,
+       "evidence": "안 매운",
+       "evidence_check": 2.968
+      }
+     ],
+     "concepts": [
+      {
+       "text": "가족과 함께 먹을 음식",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "spicy",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p25_10",
+    "input": "엄마와 식사 뒤에 달지 않은 커피를 마실래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "식후에 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1,
+       "evidence": "달지 않은",
+       "evidence_check": 2.982
+      },
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage",
+       "evidence": "커피",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "식사 뒤에 마실 음료",
+       "weight": 2
+      },
+      {
+       "text": "엄마와 함께",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "food_type",
+      "sweet",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p26_05",
+    "input": "기차 타기 전 빨리 먹을 김밥이 필요해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "김밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "빨리 나오는",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "김밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "빨리 먹을 수 있어야 함",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts",
+      "dishes"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p27_01",
+    "input": "늦잠 자서 브런치로 오믈렛이 먹고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "오믈렛",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "브런치로 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "오믈렛",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "늦잠 자서 브런치",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts",
+      "dishes"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p28_08",
+    "input": "아침으로 국물 많은 우동을 먹을래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "우동",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "아침으로 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "우동",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy",
+       "evidence": "국물 많은",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "아침 식사",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p29_08",
+    "input": "시간은 없지만 밥 대신 커피만 추천하진 마.",
+    "gold": {
+     "dishes": [],
+     "exclude": [
+      "음료"
+     ],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "빨리 먹을 수 있는",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [
+      "커피"
+     ],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p31_01",
+    "input": "추워서 뜨거운 국물이 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      },
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "추운 날 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot",
+       "evidence": "뜨거운",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "추워서 따뜻한 음식이 필요함",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "temp",
+      "broth",
+      "concepts"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "broth",
+        "op": "eq",
+        "value": "brothy",
+        "evidence": "국물이",
+        "evidence_check": 0.887
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p31_06",
+    "input": "바람이 차서 따뜻하고 부드러운 죽이 생각나.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "죽",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "부드러운",
+       "weight": 3
+      },
+      {
+       "text": "추운 날 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "죽",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot",
+       "evidence": "따뜻하고",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "바람이 차서 따뜻한 음식이 필요함",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "temp",
+      "fatty",
+      "concepts"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "fatty",
+        "op": "max",
+        "value": 2,
+        "evidence": "부드러운",
+        "evidence_check": 0.0
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p32_05",
+    "input": "빗소리 들으며 따뜻한 커피를 마실래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "비 오는 날 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot",
+       "evidence": "따뜻한 커피",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "분위기",
+       "weight": 2
+      },
+      {
+       "text": "포만감",
+       "weight": 1
+      }
+     ],
+     "priority": [
+      "분위기",
+      "포만감"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p33_01",
+    "input": "고추 매운맛을 못 먹어서 순한 메뉴가 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1,
+       "evidence": "고추 매운맛을 못 먹어서",
+       "evidence_check": 2.135
+      }
+     ],
+     "concepts": [
+      {
+       "text": "순한 맛",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p33_02",
+    "input": "맵지 않은 짜장면을 먹고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "짜장면",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "짜장면",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1,
+       "evidence": "맵지 않은",
+       "evidence_check": 2.628
+      }
+     ],
+     "concepts": [],
+     "priority": [
+      "spicy",
+      "dish"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p34_04",
+    "input": "달고 차가운 아이스크림 먹자.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "아이스크림",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3,
+       "evidence": "달고",
+       "evidence_check": 2.406
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold",
+       "evidence": "차가운",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "아이스크림",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p34_05",
+    "input": "달달한 빵을 사 먹을래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "빵",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "빵",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3,
+       "evidence": "달달한",
+       "evidence_check": 2.999
+      }
+     ],
+     "concepts": [
+      {
+       "text": "달달한 맛을 원함",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "sweet",
+      "dish"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p34_07",
+    "input": "달콤하면서 짭짤한 메뉴는 뭐가 있어?",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      },
+      {
+       "field": "salt",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3,
+       "evidence": "달콤하면서",
+       "evidence_check": 2.146
+      }
+     ],
+     "concepts": [],
+     "priority": [
+      "filters"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "salt",
+        "op": "min",
+        "value": 3,
+        "evidence": "짝짤한"
+       },
+       "reason": "근거 구절 없음"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p35_07",
+    "input": "요거트처럼 달고 신 후식을 찾고 있어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 2
+      },
+      {
+       "field": "sour",
+       "op": "min",
+       "value": 2
+      }
+     ],
+     "concepts": [
+      {
+       "text": "요거트가 들어간",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "후식",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3,
+       "evidence": "달고",
+       "evidence_check": 2.406
+      },
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert",
+       "evidence": "후식",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "요거트처럼",
+       "weight": 2
+      },
+      {
+       "text": "신",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts",
+      "dishes"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p36_08",
+    "input": "버거는 먹고 싶은데 가능한 한 덜 느끼했으면.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "버거",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "기름진 맛 약한",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "버거",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "덜 느끼한 버거",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "fatty",
+      "concepts"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "fatty",
+        "op": "max",
+        "value": 2,
+        "evidence": "가능한 한 덜 느끼했으면",
+        "evidence_check": 1.078
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p37_04",
+    "input": "치즈가 들고 겉이 바삭한 간식이 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "snack"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "치즈가 풍부한",
+       "weight": 3
+      },
+      {
+       "text": "바삭한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "치즈",
+       "type": "ingredient"
+      },
+      {
+       "text": "간식",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "겉이 바삭한",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts",
+      "filters",
+      "dishes",
+      "exclude"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "broth",
+        "op": "eq",
+        "value": "none",
+        "evidence": "겉이 바삭한",
+        "evidence_check": 0.005
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p37_05",
+    "input": "바삭하면서 매운 치킨으로 부탁해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "치킨",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "치킨",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3,
+       "evidence": "매운",
+       "evidence_check": 2.997
+      }
+     ],
+     "concepts": [
+      {
+       "text": "바삭함",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "spicy",
+      "fatty",
+      "baesakham"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "fatty",
+        "op": "eq",
+        "value": 3,
+        "evidence": "바삭하면서"
+       },
+       "reason": "형식 오류"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p38_03",
+    "input": "뜨겁고 맵지 않은 국밥으로 골라줘.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "국밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "국밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot",
+       "evidence": "뜨겁고",
+       "evidence_check": 3.0
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1,
+       "evidence": "맵지 않은",
+       "evidence_check": 2.628
+      }
+     ],
+     "concepts": [],
+     "priority": [
+      "temp",
+      "spicy"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p38_06",
+    "input": "국물만 있는 것보단 면이 든 라멘이 좋겠어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "라멘",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "라멘",
+       "type": "dish"
+      }
+     ],
+     "exclude": [
+      "국물만 있는 것"
+     ],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "면이 포함된 음식",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "dishes",
+      "exclude",
+      "concepts"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "broth",
+        "op": "eq",
+        "value": "brothy",
+        "evidence": "면이 든 라멘이",
+        "evidence_check": 0.002
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p39_04",
+    "input": "차가운 디저트에 달콤함이 강하면 좋겠어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 4
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold",
+       "evidence": "차가운",
+       "evidence_check": 3.0
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3,
+       "evidence": "달콤함이 강하면",
+       "evidence_check": 2.997
+      },
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert",
+       "evidence": "디저트",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [],
+     "priority": [
+      "filters"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p39_07",
+    "input": "차가운 샐러드에 새우를 넣고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "샐러드",
+       "type": "dish"
+      },
+      {
+       "text": "새우",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "샐러드",
+       "type": "dish"
+      },
+      {
+       "text": "새우",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold",
+       "evidence": "차가운 샐러드",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [],
+     "priority": [
+      "temp",
+      "ingredient"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p39_10",
+    "input": "뜨거운 커피 대신 차가운 아메리카노로.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "아메리카노",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [
+      "뜨거운 커피"
+     ],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold",
+       "evidence": "차가운 아메리카노",
+       "evidence_check": 3.0
+      },
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage",
+       "evidence": "아메리카노",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "차가운 음료",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts",
+      "exclude"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p41_04",
+    "input": "곤드레밥처럼 나물이 있는 한 상을 원해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "나물",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "한식 음식",
+       "weight": 3
+      },
+      {
+       "text": "곤드레",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "나물",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "한 상",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts",
+      "dishes"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p41_09",
+    "input": "한식 중에서도 달지 않은 반찬이 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "side"
+      },
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "한식 음식",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1,
+       "evidence": "달지 않은",
+       "evidence_check": 2.982
+      }
+     ],
+     "concepts": [
+      {
+       "text": "한식 반찬",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p42_04",
+    "input": "바삭한 안심 돈가스를 먹고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "돈가스",
+       "type": "dish"
+      },
+      {
+       "text": "안심",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "안심 돈가스",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "바삭함",
+       "weight": 3
+      }
+     ],
+     "priority": [
+      "concepts",
+      "filters",
+      "dishes"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "food_type",
+        "op": "eq",
+        "value": "snack",
+        "evidence": "안심 돈가스",
+        "evidence_check": 1.293
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      },
+      {
+       "filter": {
+        "field": "temp",
+        "op": "eq",
+        "value": "hot",
+        "evidence": "바삭한",
+        "evidence_check": 0.0
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p43_01",
+    "input": "중식으로 점심을 해결하고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "중식 음식",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "중식",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "점심을 해결하고 싶어",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "dishes",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p43_04",
+    "input": "중식인데 국물 없는 볶음밥이 좋아.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "볶음밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "none"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "중식 음식",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "볶음밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "none",
+       "evidence": "국물 없는",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "중식",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts",
+      "dishes"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p44_05",
+    "input": "치즈가 많은 따뜻한 피자를 먹자.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "피자",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "치즈가 풍부한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "피자",
+       "type": "dish"
+      },
+      {
+       "text": "치즈",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot",
+       "evidence": "따뜻한",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [],
+     "priority": [
+      "temp",
+      "broth"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "broth",
+        "op": "eq",
+        "value": "brothy",
+        "evidence": "치즈가 많은",
+        "evidence_check": 0.0
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p44_06",
+    "input": "리조또 중에서 전복이 든 걸 원해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "리조또",
+       "type": "dish"
+      },
+      {
+       "text": "전복",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "전복",
+       "type": "ingredient"
+      },
+      {
+       "text": "리조또",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [
+      "dishes",
+      "exclude",
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p44_10",
+    "input": "둘이 파스타와 피자를 각각 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "파스타",
+       "type": "dish"
+      },
+      {
+       "text": "피자",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [
+      "dishes"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p45_01",
+    "input": "빵 하나 사서 먹고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "빵",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "빵",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "하나로 포만감을 느끼고 싶어",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "dishes",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p46_06",
+    "input": "우유가 들어간 부드러운 커피 한 잔.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      },
+      {
+       "text": "우유",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "크리미한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "우유가 들어간",
+       "weight": 2
+      },
+      {
+       "text": "부드러운",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "broth",
+      "spicy",
+      "우유가 들어간",
+      "부드러운"
+     ],
+     "dropped": [
+      {
+       "filter": {
+        "field": "broth",
+        "op": "eq",
+        "value": "brothy",
+        "evidence": "우유가 들어간",
+        "evidence_check": 0.89
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      },
+      {
+       "filter": {
+        "field": "spicy",
+        "op": "max",
+        "value": 1,
+        "evidence": "부드러운",
+        "evidence_check": 0.001
+       },
+       "reason": "표현이 해당 속성을 뜻하지 않음(모델 확인)"
+      }
+     ]
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p47_07",
+    "input": "상큼하고 차가운 후식으로 마무리하고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      },
+      {
+       "field": "sour",
+       "op": "min",
+       "value": 2
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold",
+       "evidence": "차가운",
+       "evidence_check": 3.0
+      },
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert",
+       "evidence": "후식",
+       "evidence_check": 3.0
+      }
+     ],
+     "concepts": [
+      {
+       "text": "상큼한 맛",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p47_08",
+    "input": "후식으로 커피는 말고 음식이 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [
+      "음료"
+     ],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [
+      "커피"
+     ],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "후식",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p48_01",
+    "input": "배달비까지 포함해서 만 원 안으로 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "price_krw",
+       "op": "max",
+       "value": 10000
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "price_krw",
+       "op": "max",
+       "value": 10000,
+       "evidence": "만 원 안으로"
+      }
+     ],
+     "concepts": [],
+     "priority": [
+      "price_krw"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p49_01",
+    "input": "버섯이 들어간 버거를 좋아해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "버거",
+       "type": "dish"
+      },
+      {
+       "text": "버섯",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "버거",
+       "type": "dish"
+      },
+      {
+       "text": "버섯",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [
+      "dishes",
+      "exclude",
+      "filters",
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p50_01",
+    "input": "오늘 뭐 먹을지 모르겠어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": "원하는 음식이나 맛"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "선택이 어려움",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "concepts"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p50_02",
+    "input": "그냥 아무거나 추천해 줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": "원하는 음식이나 맛"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": []
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p50_08",
+    "input": "다이어트 중인데 식사인지 간식인지도 모르겠어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "열량이 낮은",
+       "weight": 2
+      }
+     ],
+     "question": "식사인지 간식인지"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "다이어트",
+       "weight": 3
+      },
+      {
+       "text": "식사인지 간식인지 모르겠어",
+       "weight": 2
+      }
+     ],
+     "priority": [
+      "다이어트",
+      "식사인지 간식인지 모르겠어"
+     ],
+     "dropped": []
+    },
+    "json_ok": true
+   }
+  ],
+  "lora": [
+   {
+    "id": "p01_01",
+    "input": "운동 끝났는데 단백질 많고 지방 적은 음식 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "high"
+      },
+      {
+       "field": "fat",
+       "op": "eq",
+       "value": "low"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "운동 후에 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "high"
+      },
+      {
+       "field": "fat",
+       "op": "eq",
+       "value": "low"
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p01_08",
+    "input": "운동 전에 기름기 적고 부담 없는 식사가 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      },
+      {
+       "field": "fatty",
+       "op": "max",
+       "value": 2
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "fatty",
+       "op": "max",
+       "value": 2
+      }
+     ],
+     "concepts": [
+      {
+       "text": "운동 전에 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p03_02",
+    "input": "양은 적어도 칼로리랑 영양이 풍부한 음식 추천해 줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "kcal",
+       "op": "eq",
+       "value": "high"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "양이 적은",
+       "weight": 2
+      },
+      {
+       "text": "영양 균형이 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "kcal",
+       "op": "eq",
+       "value": "low"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "영양이 풍부한",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p03_04",
+    "input": "체중을 늘리고 싶어서 고열량 간식을 찾는 중이야.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "snack"
+      },
+      {
+       "field": "kcal",
+       "op": "eq",
+       "value": "high"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "체중을 늘리기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "snack"
+      },
+      {
+       "field": "kcal",
+       "op": "eq",
+       "value": "high"
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p03_10",
+    "input": "살찌고 싶지만 너무 기름진 건 먹기 힘들어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "fatty",
+       "op": "max",
+       "value": 2
+      }
+     ],
+     "concepts": [
+      {
+       "text": "열량이 높은",
+       "weight": 2
+      },
+      {
+       "text": "체중을 늘리기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "fatty",
+       "op": "max",
+       "value": 2
+      }
+     ],
+     "concepts": [
+      {
+       "text": "체중을 늘리기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p05_03",
+    "input": "옛날 집에서 해 먹던 구수한 음식이 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "고소한 풍미",
+       "weight": 2
+      },
+      {
+       "text": "집밥 같은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "추억에 남는",
+       "weight": 2
+      },
+      {
+       "text": "구수한 풍미",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": "원하는 음식 종류"
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p05_05",
+    "input": "맵지 않은 죽이 속에 잘 들어갈 것 같아.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "죽",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "죽",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p05_10",
+    "input": "치아가 불편하니 바삭한 튀김은 말고.",
+    "gold": {
+     "dishes": [],
+     "exclude": [
+      "바삭한 음식"
+     ],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "씹기 편한",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [
+      "튀김"
+     ],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "부드러운",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p06_01",
+    "input": "몸살 기운이 있는데 따뜻하고 소화 잘되는 음식 없을까?",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "소화가 잘되는",
+       "weight": 2
+      },
+      {
+       "text": "몸살 기운에 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "소화가 잘되는",
+       "weight": 2
+      },
+      {
+       "text": "열량이 낮은",
+       "weight": 1
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p06_02",
+    "input": "목이 아파서 삼키기 편한 음식 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "부드러운",
+       "weight": 2
+      },
+      {
+       "text": "삼키기 편한",
+       "weight": 2
+      },
+      {
+       "text": "목이 아플 때 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "부드러운",
+       "weight": 3
+      },
+      {
+       "text": "삼키기 편한",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p07_01",
+    "input": "영양소 골고루 들어간 균형 잡힌 식사 하고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "영양 균형이 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "영양 균형이 잘 잡힌",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p07_02",
+    "input": "채소도 많고 단백질도 적당한 음식 없을까?",
+    "gold": {
+     "dishes": [
+      {
+       "text": "채소",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "med"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "채소가 많은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "med"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "채소가 풍부한",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p07_05",
+    "input": "채소가 들어간 밥에 단백질도 같이 챙기고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "밥",
+       "type": "dish"
+      },
+      {
+       "text": "채소",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "단백질이 높은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "protein",
+       "op": "eq",
+       "value": "high"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "채소가 들어간",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p07_08",
+    "input": "여러 재료가 골고루 들어간 포케가 좋겠어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "포케",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "재료가 다양한",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "포케",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "재료가 풍부한",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p08_01",
+    "input": "아 진짜 오늘 너무 짜증 나. 매운 거 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [
+      {
+       "text": "스트레스 풀리는",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [
+      {
+       "text": "스트레스 풀리는",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p09_01",
+    "input": "실험 끝나고 먹을 건데 빨리 나오고 든든한 거 추천해 줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "빨리 나오는",
+       "weight": 2
+      },
+      {
+       "text": "포만감이 높은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "빨리 나오는",
+       "weight": 2
+      },
+      {
+       "text": "포만감이 높은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p11_02",
+    "input": "퇴근했는데 너무 피곤해서 맛있는 거 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "피곤할 때 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": "원하는 음식이나 맛"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "피곤할 때 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": "원하는 음식이나 맛"
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p11_06",
+    "input": "퇴근 후엔 맵지 않은 저녁이 좋겠다.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "피곤할 때 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p13_05",
+    "input": "설거지하기 싫어서 포장해서 바로 먹을 김밥.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "김밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "포장하기 좋은",
+       "weight": 2
+      },
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "김밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "포장하기 좋은",
+       "weight": 2
+      },
+      {
+       "text": "빨리 먹을 수 있는",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p14_01",
+    "input": "어제 술 너무 많이 마셨는데 속 풀리는 거 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "속이 편한",
+       "weight": 2
+      },
+      {
+       "text": "해장에 좋은",
+       "weight": 2
+      }
+     ],
+     "question": "원하는 음식이나 맛"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "해장에 좋은",
+       "weight": 2
+      },
+      {
+       "text": "속이 불편할 때 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p15_03",
+    "input": "흔하지 않으면서 재료의 조화가 좋은 음식 추천해 줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "흔하지 않은",
+       "weight": 2
+      },
+      {
+       "text": "재료의 조화가 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "재료가 잘 어우러진",
+       "weight": 2
+      },
+      {
+       "text": "흔하지 않은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p16_03",
+    "input": "떡볶이 먹고 싶은데 달달하고 순한 맛이면 좋겠어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "떡볶이",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "떡볶이",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 2
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p17_02",
+    "input": "그냥 매운 게 아니라 얼얼하고 중독성 있는 맛이 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [
+      {
+       "text": "얼얼한 풍미",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [
+      {
+       "text": "중독성 강한",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p19_05",
+    "input": "야근하면서 차가운 커피를 마실래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "야식으로 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p19_07",
+    "input": "야식은 먹어야겠지만 너무 맵지 않았으면.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "야식으로 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "야식으로 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p19_09",
+    "input": "새벽 회의가 있어서 달지 않은 따뜻한 커피를 원해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      },
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "회의 전에 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      },
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "회의 전에 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p19_10",
+    "input": "개발 작업 중이라 식사할 시간이 부족해.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "빨리 나오는",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "빨리 먹을 수 있는",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p20_01",
+    "input": "7천 원으로 최대한 배부르게 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "price_krw",
+       "op": "max",
+       "value": 7000
+      }
+     ],
+     "concepts": [
+      {
+       "text": "포만감이 높은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "price_krw",
+       "op": "max",
+       "value": 7000
+      }
+     ],
+     "concepts": [
+      {
+       "text": "포만감이 높은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p21_06",
+    "input": "작은 도시락을 혼자 먹고 싶다.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "도시락",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "양이 적은",
+       "weight": 2
+      },
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "양이 적은",
+       "weight": 2
+      },
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p21_07",
+    "input": "혼자 먹을 수 있는 파스타 한 접시.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "파스타",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "파스타",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p21_08",
+    "input": "혼밥이라 나눠 먹는 세트는 필요 없어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [
+      "세트"
+     ],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "혼자 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p22_06",
+    "input": "두 명 모두 매운 국물이 당겨.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      },
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      },
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p22_10",
+    "input": "친구와 먹을 바삭한 사이드 하나 골라줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "side"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      },
+      {
+       "text": "친구와 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "side"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      },
+      {
+       "text": "친구와 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p25_03",
+    "input": "부모님과 같이 먹을 안 매운 보쌈을 골라줘.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "보쌈",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "부모님과 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "보쌈",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "부모님과 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p25_10",
+    "input": "엄마와 식사 뒤에 달지 않은 커피를 마실래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "식후에 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "식후에 좋은",
+       "weight": 2
+      },
+      {
+       "text": "엄마와 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p26_05",
+    "input": "기차 타기 전 빨리 먹을 김밥이 필요해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "김밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "빨리 나오는",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "김밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "빨리 먹을 수 있는",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p27_01",
+    "input": "늦잠 자서 브런치로 오믈렛이 먹고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "오믈렛",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "브런치로 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "오믈렛",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "브런치로 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p28_08",
+    "input": "아침으로 국물 많은 우동을 먹을래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "우동",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "아침으로 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "우동",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "브런치로 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p29_08",
+    "input": "시간은 없지만 밥 대신 커피만 추천하진 마.",
+    "gold": {
+     "dishes": [],
+     "exclude": [
+      "음료"
+     ],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "빨리 먹을 수 있는",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [
+      "커피"
+     ],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "빨리 나오는",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p31_01",
+    "input": "추워서 뜨거운 국물이 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      },
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "추운 날 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      },
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "추운 날 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p31_06",
+    "input": "바람이 차서 따뜻하고 부드러운 죽이 생각나.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "죽",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "부드러운",
+       "weight": 3
+      },
+      {
+       "text": "추운 날 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "죽",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "부드러운",
+       "weight": 3
+      },
+      {
+       "text": "추운 날 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p32_05",
+    "input": "빗소리 들으며 따뜻한 커피를 마실래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "비 오는 날 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "비 오는 날 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p33_01",
+    "input": "고추 매운맛을 못 먹어서 순한 메뉴가 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p33_02",
+    "input": "맵지 않은 짜장면을 먹고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "짜장면",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "짜장",
+       "type": "dish"
+      },
+      {
+       "text": "면",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p34_04",
+    "input": "달고 차가운 아이스크림 먹자.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "아이스크림",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "아이스크림",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 4
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p34_05",
+    "input": "달달한 빵을 사 먹을래.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "빵",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "빵",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p34_07",
+    "input": "달콤하면서 짭짤한 메뉴는 뭐가 있어?",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      },
+      {
+       "field": "salt",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      },
+      {
+       "field": "salt",
+       "op": "min",
+       "value": 2
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p35_07",
+    "input": "요거트처럼 달고 신 후식을 찾고 있어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 2
+      },
+      {
+       "field": "sour",
+       "op": "min",
+       "value": 2
+      }
+     ],
+     "concepts": [
+      {
+       "text": "요거트가 들어간",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "요거트",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 3
+      },
+      {
+       "field": "sour",
+       "op": "min",
+       "value": 2
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p36_08",
+    "input": "버거는 먹고 싶은데 가능한 한 덜 느끼했으면.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "버거",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "기름진 맛 약한",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "버거",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "fatty",
+       "op": "max",
+       "value": 2
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p37_04",
+    "input": "치즈가 들고 겉이 바삭한 간식이 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "snack"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "치즈가 풍부한",
+       "weight": 3
+      },
+      {
+       "text": "바삭한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "치즈",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      },
+      {
+       "text": "간식",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p37_05",
+    "input": "바삭하면서 매운 치킨으로 부탁해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "치킨",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "치킨",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "spicy",
+       "op": "min",
+       "value": 3
+      }
+     ],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p38_03",
+    "input": "뜨겁고 맵지 않은 국밥으로 골라줘.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "국밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "국밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      },
+      {
+       "field": "spicy",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p38_06",
+    "input": "국물만 있는 것보단 면이 든 라멘이 좋겠어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "라멘",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "brothy"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "라멘",
+       "type": "dish"
+      },
+      {
+       "text": "면",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "none"
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p39_04",
+    "input": "차가운 디저트에 달콤함이 강하면 좋겠어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 4
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      },
+      {
+       "field": "sweet",
+       "op": "min",
+       "value": 4
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p39_07",
+    "input": "차가운 샐러드에 새우를 넣고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "샐러드",
+       "type": "dish"
+      },
+      {
+       "text": "새우",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "샐러드",
+       "type": "dish"
+      },
+      {
+       "text": "새우",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p39_10",
+    "input": "뜨거운 커피 대신 차가운 아메리카노로.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "아메리카노",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "아메리카노",
+       "type": "dish"
+      }
+     ],
+     "exclude": [
+      "커피"
+     ],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p41_04",
+    "input": "곤드레밥처럼 나물이 있는 한 상을 원해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "나물",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "한식 음식",
+       "weight": 3
+      },
+      {
+       "text": "곤드레",
+       "weight": 2
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "나물",
+       "type": "ingredient"
+      },
+      {
+       "text": "밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p41_09",
+    "input": "한식 중에서도 달지 않은 반찬이 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "side"
+      },
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "한식 음식",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "side"
+      },
+      {
+       "field": "sweet",
+       "op": "max",
+       "value": 1
+      }
+     ],
+     "concepts": [
+      {
+       "text": "한식 음식",
+       "weight": 3
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p42_04",
+    "input": "바삭한 안심 돈가스를 먹고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "돈가스",
+       "type": "dish"
+      },
+      {
+       "text": "안심",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "돈가스",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "바삭한",
+       "weight": 3
+      },
+      {
+       "text": "안심",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p43_01",
+    "input": "중식으로 점심을 해결하고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "중식 음식",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "meal"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "중식 음식",
+       "weight": 3
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p43_04",
+    "input": "중식인데 국물 없는 볶음밥이 좋아.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "볶음밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "none"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "중식 음식",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "볶음밥",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "broth",
+       "op": "eq",
+       "value": "none"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "중식 음식",
+       "weight": 3
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p44_05",
+    "input": "치즈가 많은 따뜻한 피자를 먹자.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "피자",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "치즈가 풍부한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "피자",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "hot"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "치즈가 풍부한",
+       "weight": 3
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p44_06",
+    "input": "리조또 중에서 전복이 든 걸 원해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "리조또",
+       "type": "dish"
+      },
+      {
+       "text": "전복",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "리조또",
+       "type": "dish"
+      },
+      {
+       "text": "전복",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p44_10",
+    "input": "둘이 파스타와 피자를 각각 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "파스타",
+       "type": "dish"
+      },
+      {
+       "text": "피자",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "친구와 먹기 좋은",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p45_01",
+    "input": "빵 하나 사서 먹고 싶어.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "빵",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "빵",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p46_06",
+    "input": "우유가 들어간 부드러운 커피 한 잔.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "커피",
+       "type": "dish"
+      },
+      {
+       "text": "우유",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "beverage"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "크리미한",
+       "weight": 3
+      }
+     ],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "우유",
+       "type": "ingredient"
+      },
+      {
+       "text": "커피",
+       "type": "dish"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "부드러운",
+       "weight": 3
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p47_07",
+    "input": "상큼하고 차가운 후식으로 마무리하고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      },
+      {
+       "field": "sour",
+       "op": "min",
+       "value": 2
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      },
+      {
+       "field": "temp",
+       "op": "eq",
+       "value": "cold"
+      }
+     ],
+     "concepts": [
+      {
+       "text": "상큼한",
+       "weight": 2
+      }
+     ],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p47_08",
+    "input": "후식으로 커피는 말고 음식이 좋아.",
+    "gold": {
+     "dishes": [],
+     "exclude": [
+      "음료"
+     ],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [
+      "커피"
+     ],
+     "filters": [
+      {
+       "field": "food_type",
+       "op": "eq",
+       "value": "dessert"
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p48_01",
+    "input": "배달비까지 포함해서 만 원 안으로 먹고 싶어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "price_krw",
+       "op": "max",
+       "value": 10000
+      }
+     ],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [
+      {
+       "field": "price_krw",
+       "op": "max",
+       "value": 10000
+      }
+     ],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p49_01",
+    "input": "버섯이 들어간 버거를 좋아해.",
+    "gold": {
+     "dishes": [
+      {
+       "text": "버거",
+       "type": "dish"
+      },
+      {
+       "text": "버섯",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": ""
+    },
+    "pred": {
+     "dishes": [
+      {
+       "text": "버거",
+       "type": "dish"
+      },
+      {
+       "text": "버섯",
+       "type": "ingredient"
+      }
+     ],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": ""
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p50_01",
+    "input": "오늘 뭐 먹을지 모르겠어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": "원하는 음식이나 맛"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": "원하는 음식이나 맛"
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p50_02",
+    "input": "그냥 아무거나 추천해 줘.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "question": "원하는 음식이나 맛"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": "원하는 음식이나 맛"
+    },
+    "json_ok": true
+   },
+   {
+    "id": "p50_08",
+    "input": "다이어트 중인데 식사인지 간식인지도 모르겠어.",
+    "gold": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [
+      {
+       "text": "열량이 낮은",
+       "weight": 2
+      }
+     ],
+     "question": "식사인지 간식인지"
+    },
+    "pred": {
+     "dishes": [],
+     "exclude": [],
+     "filters": [],
+     "concepts": [],
+     "priority": [],
+     "dropped": [],
+     "question": "식사인지 간식인지"
+    },
+    "json_ok": true
+   }
+  ]
+ }
+}

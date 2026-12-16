@@ -1,0 +1,17 @@
+name: oneuleun
+description: 대전 관평동 배달 서비스 UX 프로토타입
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  http: ^1.4.0
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/restaurants.json

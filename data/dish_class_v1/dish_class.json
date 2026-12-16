@@ -1,0 +1,3040 @@
+{
+ "model": "qwen3-14b-nf4 (base, no LoRA), greedy",
+ "note": "모델 자동 분류 추정값. 사람 검수 없음. restaurants.json은 수정하지 않음.",
+ "seconds": 120.6,
+ "failed": [],
+ "labels": {
+  "001": {
+   "menu": "GTS 치즈버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "002": {
+   "menu": "GTS 베이컨 치즈버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "003": {
+   "menu": "메가 불고기 베이컨 더블버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "004": {
+   "menu": "메가 불고기 매니아 더블버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "005": {
+   "menu": "레드데빌S 더블버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "006": {
+   "menu": "어메이징 쉬림프 버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "007": {
+   "menu": "어메이징 베이컨 쉬림프 버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "008": {
+   "menu": "블랙맘바 더블버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "009": {
+   "menu": "오리지널 프라이즈",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "010": {
+   "menu": "치즈 프라이즈",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "011": {
+   "menu": "GTS 매니아버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "012": {
+   "menu": "치즈 베이컨 프라이즈",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "013": {
+   "menu": "치즈 칠리미트 프라이즈",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "014": {
+   "menu": "트러플 프라이즈",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "015": {
+   "menu": "고구마 프라이즈",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "감자튀김",
+   "group": "사이드",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"감자튀김\",\"group\":\"사이드\",\"is_set\":false}"
+  },
+  "016": {
+   "menu": "버터갈릭 프라이즈",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "017": {
+   "menu": "리얼치즈볼 4ea",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "치즈볼",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치즈볼\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "018": {
+   "menu": "수제 불고기 치즈버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "019": {
+   "menu": "그릴드 머쉬룸 버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "020": {
+   "menu": "그릴드 쉬림프 버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "021": {
+   "menu": "GTS 더블버거",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "022": {
+   "menu": "GTS 로컬 밀크 쉐이크",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "밀크쉐이크",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"밀크쉐이크\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "023": {
+   "menu": "대만식 우유튀김 10ea",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "감자튀김",
+   "group": "사이드",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"감자튀김\",\"group\":\"사이드\",\"is_set\":false}"
+  },
+  "024": {
+   "menu": "아메리카노",
+   "restaurant": "GTS 버거 대전 관평점",
+   "dish_class": "커피",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"커피\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "025": {
+   "menu": "통새우와퍼주니어세트",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "026": {
+   "menu": "통새우와퍼세트",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "와퍼",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"와퍼\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "027": {
+   "menu": "리얼 어니언링",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "감자튀김",
+   "group": "사이드",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"감자튀김\",\"group\":\"사이드\",\"is_set\":false}"
+  },
+  "028": {
+   "menu": "와퍼세트",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "029": {
+   "menu": "콰트로치즈와퍼세트",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "와퍼",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"와퍼\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "030": {
+   "menu": "치즈와퍼세트",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "031": {
+   "menu": "와퍼주니어세트",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "032": {
+   "menu": "불고기와퍼주니어",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "033": {
+   "menu": "콰트로치즈와퍼주니어세트",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "034": {
+   "menu": "치즈와퍼주니어세트",
+   "restaurant": "버거킹 대전관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "035": {
+   "menu": "수퍼슈프림 L",
+   "restaurant": "피자헛 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "036": {
+   "menu": "팬 반반피자 L",
+   "restaurant": "피자헛 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "037": {
+   "menu": "블랙 BBQ 스테이크 뇨끼 M",
+   "restaurant": "피자헛 대전테크노밸리점",
+   "dish_class": "스테이크",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"스테이크\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "038": {
+   "menu": "블랙 BBQ 스테이크 뇨끼 L",
+   "restaurant": "피자헛 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "039": {
+   "menu": "뉴욕 핫도그 M",
+   "restaurant": "피자헛 대전테크노밸리점",
+   "dish_class": "핫도그",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"핫도그\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "040": {
+   "menu": "뉴욕 핫도그 L",
+   "restaurant": "피자헛 대전테크노밸리점",
+   "dish_class": "핫도그",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"핫도그\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "041": {
+   "menu": "콤비네이션 L",
+   "restaurant": "피자헛 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "042": {
+   "menu": "LA BBQ 불고기 L",
+   "restaurant": "피자헛 대전테크노밸리점",
+   "dish_class": "불고기",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"불고기\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "043": {
+   "menu": "반반피자 R",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "044": {
+   "menu": "반반피자 L",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "045": {
+   "menu": "화이트시푸드피자 P",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "046": {
+   "menu": "화이트시푸드피자 R",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "047": {
+   "menu": "화이트시푸드피자 L",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "048": {
+   "menu": "에멘탈치즈머쉬룸피자 P",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "049": {
+   "menu": "에멘탈치즈머쉬룸피자 R",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "050": {
+   "menu": "에멘탈치즈머쉬룸피자 L",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "051": {
+   "menu": "콰트로치즈피자 P",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "052": {
+   "menu": "콰트로치즈피자 R",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "053": {
+   "menu": "콰트로치즈피자 L",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "054": {
+   "menu": "옥수수새우피자 P",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "055": {
+   "menu": "옥수수새우피자 R",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "056": {
+   "menu": "옥수수새우피자 L",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "057": {
+   "menu": "바질마스카포네뇨끼피자 P",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "058": {
+   "menu": "바질마스카포네뇨끼피자 R",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "059": {
+   "menu": "바질마스카포네뇨끼피자 L",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "060": {
+   "menu": "베이컨포테이토피자 P",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "061": {
+   "menu": "베이컨포테이토피자 R",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "062": {
+   "menu": "베이컨포테이토피자 L",
+   "restaurant": "노모어피자 대전테크노벨리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "063": {
+   "menu": "순살깨통닭",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "064": {
+   "menu": "순살반반",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "065": {
+   "menu": "순살닭강정",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "066": {
+   "menu": "뼈깨통닭",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "067": {
+   "menu": "뼈반반",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "068": {
+   "menu": "뼈닭강정",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "069": {
+   "menu": "싱글&커플 순살깨통닭",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "070": {
+   "menu": "싱글&커플 순살닭강정",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "닭강정",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"닭강정\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "071": {
+   "menu": "음료 소",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "음료",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"음료\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "072": {
+   "menu": "음료 대",
+   "restaurant": "솜리치킨 대전관평점",
+   "dish_class": "음료",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"음료\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "073": {
+   "menu": "스윗칠리킹",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "074": {
+   "menu": "스윗칠리킹 콤보",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "075": {
+   "menu": "콰삭톡 스틱",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "076": {
+   "menu": "콰삭킹",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "077": {
+   "menu": "콰삭킹 콤보",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "078": {
+   "menu": "콰삭킹 순살",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "079": {
+   "menu": "콰삭킹 윙",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "080": {
+   "menu": "콰삭킹 스틱",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "081": {
+   "menu": "뿌링클",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "082": {
+   "menu": "뿌링클 콤보",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "083": {
+   "menu": "뿌링클 순살",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "084": {
+   "menu": "뿌링클 스틱",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "085": {
+   "menu": "뿌링클 윙",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "086": {
+   "menu": "HOT뿌링클",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "087": {
+   "menu": "HOT뿌링클 순살",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "088": {
+   "menu": "후라이드",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "089": {
+   "menu": "후라이드/양념 반반치킨",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "090": {
+   "menu": "후라이드 콤보",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "091": {
+   "menu": "양념치킨",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "092": {
+   "menu": "바삭클",
+   "restaurant": "BHC치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "093": {
+   "menu": "앞발(대)",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "족발",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"족발\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "094": {
+   "menu": "뒷발(중)",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "족발",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"족발\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "095": {
+   "menu": "뒷발(소)",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "족발",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"족발\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "096": {
+   "menu": "보불세트",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "족발",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"족발\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "097": {
+   "menu": "보불세트(반)",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "족발세트",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"족발세트\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "098": {
+   "menu": "냉채족발",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "족발",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"족발\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "099": {
+   "menu": "보쌈(대)",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "보쌈",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"보쌈\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "100": {
+   "menu": "보쌈(중)",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "보쌈",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"보쌈\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "101": {
+   "menu": "보쌈(소)",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "보쌈",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"보쌈\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "102": {
+   "menu": "반반족발",
+   "restaurant": "가장맛있는족발 대덕테크노밸리점",
+   "dish_class": "족발",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"족발\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "103": {
+   "menu": "숙성 연어 후토마끼 5pcs",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "후토마끼",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"후토마끼\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "104": {
+   "menu": "묵은지 참치 후토마끼",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "롤",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"롤\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "105": {
+   "menu": "묵은지 육회 마끼 6P",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "마끼",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"마끼\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "106": {
+   "menu": "덴뿌라 후토마끼 5pcs",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "후토마끼",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"후토마끼\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "107": {
+   "menu": "소바마끼",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "롤",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"롤\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "108": {
+   "menu": "연어냉소바",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "소바",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"소바\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "109": {
+   "menu": "들기름갓소바",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "소바",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"소바\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "110": {
+   "menu": "초이한상",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "일식",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"일식\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "111": {
+   "menu": "스프카레한상",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "카레",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"카레\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "112": {
+   "menu": "김치나베한상",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "나베",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"나베\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "113": {
+   "menu": "토마토 규동",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "규동",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"규동\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "114": {
+   "menu": "커플A세트",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "세트",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"세트\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "115": {
+   "menu": "커플B세트",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "세트",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"세트\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "116": {
+   "menu": "패밀리A세트",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "패밀리세트",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"패밀리세트\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "117": {
+   "menu": "패밀리B세트",
+   "restaurant": "초이다이닝 대전관평점",
+   "dish_class": "일식",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"일식\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "118": {
+   "menu": "된장 짜장면",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "짜장면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짜장면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "119": {
+   "menu": "짜장면",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "120": {
+   "menu": "인절미 탕수육(중)",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "탕수육",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"탕수육\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "121": {
+   "menu": "우삼겹 마라짬뽕",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "122": {
+   "menu": "1인세트(미니인절미탕수육+식사 1)",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "탕수육",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"탕수육\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "123": {
+   "menu": "2인세트(미니인절미탕수육+식사 2)",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "탕수육",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"탕수육\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "124": {
+   "menu": "고추장 짜장면",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "짜장면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짜장면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "125": {
+   "menu": "우삼겹 짜장면",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "짜장면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짜장면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "126": {
+   "menu": "우삼겹 된장 짜장면",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "짜장면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짜장면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "127": {
+   "menu": "우삼겹 고추장 짜장면",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "짜장면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짜장면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "128": {
+   "menu": "고추장 마라면",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "국면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "129": {
+   "menu": "우삼겹 고추장 마라면",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "라면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"라면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "130": {
+   "menu": "미몽 짬뽕",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "131": {
+   "menu": "된장 양장피(소)",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "양장피",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"양장피\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "132": {
+   "menu": "우삼겹 짬뽕",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "133": {
+   "menu": "계란볶음밥",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "볶음밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"볶음밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "134": {
+   "menu": "왕새우 볶음밥",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "볶음밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"볶음밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "135": {
+   "menu": "미몽 짬뽕밥",
+   "restaurant": "미몽 대전관평점",
+   "dish_class": "짬뽕밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "136": {
+   "menu": "순대국밥",
+   "restaurant": "다원옥 대전관평본점",
+   "dish_class": "국밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "137": {
+   "menu": "얼큰순대국밥",
+   "restaurant": "다원옥 대전관평본점",
+   "dish_class": "국밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "138": {
+   "menu": "양평해장국",
+   "restaurant": "다원옥 대전관평본점",
+   "dish_class": "국밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "139": {
+   "menu": "한우국밥",
+   "restaurant": "다원옥 대전관평본점",
+   "dish_class": "국밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "140": {
+   "menu": "뼈해장국",
+   "restaurant": "다원옥 대전관평본점",
+   "dish_class": "국",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "141": {
+   "menu": "돼지국밥",
+   "restaurant": "다원옥 대전관평본점",
+   "dish_class": "국밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "142": {
+   "menu": "살코기국밥",
+   "restaurant": "다원옥 대전관평본점",
+   "dish_class": "국밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "143": {
+   "menu": "내장탕",
+   "restaurant": "다원옥 대전관평본점",
+   "dish_class": "국",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "144": {
+   "menu": "다원옥수육",
+   "restaurant": "다원옥 대전관평본점",
+   "dish_class": "수육",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"수육\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "145": {
+   "menu": "명란 오일 파스타",
+   "restaurant": "라베리타",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "146": {
+   "menu": "스테이크피자",
+   "restaurant": "라베리타",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "147": {
+   "menu": "만조 크림 링귀네",
+   "restaurant": "라베리타",
+   "dish_class": "스테이크",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"스테이크\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "148": {
+   "menu": "부라타 프로슈토 샐러드",
+   "restaurant": "라베리타",
+   "dish_class": "샐러드",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"샐러드\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "149": {
+   "menu": "엑스트라 봉골레 링귀네",
+   "restaurant": "라베리타",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "150": {
+   "menu": "링귀네 잠봉뵈르",
+   "restaurant": "라베리타",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "151": {
+   "menu": "한우 라구 파스타",
+   "restaurant": "라베리타",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "152": {
+   "menu": "쉬림프 오일 파스타",
+   "restaurant": "라베리타",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "153": {
+   "menu": "포모도로",
+   "restaurant": "라베리타",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "154": {
+   "menu": "리소 술 폴로",
+   "restaurant": "라베리타",
+   "dish_class": "리조또",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"리조또\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "155": {
+   "menu": "전복 크림 리조또",
+   "restaurant": "라베리타",
+   "dish_class": "리조또",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"리조또\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "156": {
+   "menu": "리소 잠봉뵈르",
+   "restaurant": "라베리타",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "157": {
+   "menu": "퐁크러쉬(플레인/바나나/딸기)",
+   "restaurant": "메가MGC커피 대전관평점",
+   "dish_class": "커피",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"커피\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "158": {
+   "menu": "아메리카노 ICE",
+   "restaurant": "메가MGC커피 대전관평점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "159": {
+   "menu": "아메리카노 HOT",
+   "restaurant": "메가MGC커피 대전관평점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "160": {
+   "menu": "로제 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "161": {
+   "menu": "치킨커리 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "162": {
+   "menu": "막창떡볶음",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶음",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶음\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "163": {
+   "menu": "햄마요밥",
+   "restaurant": "배떡 관평점",
+   "dish_class": "밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "164": {
+   "menu": "치밥(치킨덮밥)",
+   "restaurant": "배떡 관평점",
+   "dish_class": "덮밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"덮밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "165": {
+   "menu": "찰순대(순대만)",
+   "restaurant": "배떡 관평점",
+   "dish_class": "순대국밥",
+   "group": "분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"순대국밥\",\"group\":\"분식\",\"is_set\":false}"
+  },
+  "166": {
+   "menu": "순대내장(위 허파 염통)",
+   "restaurant": "배떡 관평점",
+   "dish_class": "분식",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"분식\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "167": {
+   "menu": "미니어묵탕",
+   "restaurant": "배떡 관평점",
+   "dish_class": "국밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "168": {
+   "menu": "간장순살치킨",
+   "restaurant": "배떡 관평점",
+   "dish_class": "치킨",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "169": {
+   "menu": "아이스크림맛 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"분식\",\"is_set\":false}"
+  },
+  "170": {
+   "menu": "마라로제 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "171": {
+   "menu": "마라 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "172": {
+   "menu": "숯불로제 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "173": {
+   "menu": "분모자 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "174": {
+   "menu": "소곱창 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "175": {
+   "menu": "우삼겹 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "176": {
+   "menu": "국물 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "177": {
+   "menu": "1인 로제떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "178": {
+   "menu": "짜장 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "179": {
+   "menu": "킹 로제 떡볶이",
+   "restaurant": "배떡 관평점",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "180": {
+   "menu": "블랙알리오 한마리(뼈)",
+   "restaurant": "푸라닭 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "181": {
+   "menu": "블랙알리오 순살",
+   "restaurant": "푸라닭 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "182": {
+   "menu": "블랙알리오 윙콤보",
+   "restaurant": "푸라닭 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "183": {
+   "menu": "블랙마요 한마리(뼈)",
+   "restaurant": "푸라닭 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "184": {
+   "menu": "블랙마요 순살",
+   "restaurant": "푸라닭 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "185": {
+   "menu": "쇼유라멘",
+   "restaurant": "스바라시 라멘",
+   "dish_class": "라멘",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"라멘\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "186": {
+   "menu": "스바라시라멘",
+   "restaurant": "스바라시 라멘",
+   "dish_class": "라멘",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"라멘\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "187": {
+   "menu": "해물미소라멘",
+   "restaurant": "스바라시 라멘",
+   "dish_class": "라멘",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"라멘\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "188": {
+   "menu": "다크빈 아메리카노",
+   "restaurant": "볼트빈 대전관평점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "189": {
+   "menu": "시나몬 카푸치노",
+   "restaurant": "볼트빈 대전관평점",
+   "dish_class": "카푸치노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"카푸치노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "190": {
+   "menu": "카페모카",
+   "restaurant": "볼트빈 대전관평점",
+   "dish_class": "카페모카",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"카페모카\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "191": {
+   "menu": "아몬드 라떼",
+   "restaurant": "볼트빈 대전관평점",
+   "dish_class": "라떼",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"라떼\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "192": {
+   "menu": "헤이즐넛 라떼",
+   "restaurant": "볼트빈 대전관평점",
+   "dish_class": "라떼",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"라떼\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "193": {
+   "menu": "바닐라 라떼",
+   "restaurant": "볼트빈 대전관평점",
+   "dish_class": "라떼",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"라떼\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "194": {
+   "menu": "갓파더",
+   "restaurant": "버기즈 관평점",
+   "dish_class": "햄버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"햄버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "195": {
+   "menu": "행오버",
+   "restaurant": "버기즈 관평점",
+   "dish_class": "햄버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"햄버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "196": {
+   "menu": "머쉬룸",
+   "restaurant": "버기즈 관평점",
+   "dish_class": "햄버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"햄버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "197": {
+   "menu": "아보카도",
+   "restaurant": "버기즈 관평점",
+   "dish_class": "햄버거",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"햄버거\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "198": {
+   "menu": "시카고",
+   "restaurant": "버기즈 관평점",
+   "dish_class": "햄버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"햄버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "199": {
+   "menu": "치즈버거",
+   "restaurant": "버기즈 관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "200": {
+   "menu": "크리스피치킨",
+   "restaurant": "버기즈 관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "201": {
+   "menu": "더블 한우불고기(기본)",
+   "restaurant": "롯데리아 대전관평점",
+   "dish_class": "불고기",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"불고기\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "202": {
+   "menu": "한우불고기버거(기본)",
+   "restaurant": "롯데리아 대전관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "203": {
+   "menu": "핫크리스피버거(기본)",
+   "restaurant": "롯데리아 대전관평점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "204": {
+   "menu": "매직풍싸이버거 단품",
+   "restaurant": "맘스터치 대덕테크노벨리점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "205": {
+   "menu": "매직풍싸이버거 세트",
+   "restaurant": "맘스터치 대덕테크노벨리점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "206": {
+   "menu": "매직풍비프버거 단품",
+   "restaurant": "맘스터치 대덕테크노벨리점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "207": {
+   "menu": "후덕죽싸이버거 단품",
+   "restaurant": "맘스터치 대덕테크노벨리점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "208": {
+   "menu": "치킨&버거세트",
+   "restaurant": "맘스터치 대덕테크노벨리점",
+   "dish_class": "버거",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"버거\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "209": {
+   "menu": "고구마피자",
+   "restaurant": "피자스쿨 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "210": {
+   "menu": "까르보네피자",
+   "restaurant": "피자스쿨 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "211": {
+   "menu": "치즈피자",
+   "restaurant": "피자스쿨 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "212": {
+   "menu": "핫치킨피자",
+   "restaurant": "피자스쿨 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "213": {
+   "menu": "아이리쉬포테이토피자",
+   "restaurant": "피자스쿨 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "214": {
+   "menu": "오지치즈포테이토피자",
+   "restaurant": "피자스쿨 대전테크노밸리점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "215": {
+   "menu": "핫치킨쉬림프 L",
+   "restaurant": "반올림피자 테크노신탄진점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "216": {
+   "menu": "통마늘불고기 L",
+   "restaurant": "반올림피자 테크노신탄진점",
+   "dish_class": "불고기",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"불고기\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "217": {
+   "menu": "불벅 L",
+   "restaurant": "반올림피자 테크노신탄진점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "218": {
+   "menu": "포텐피자 L",
+   "restaurant": "반올림피자 테크노신탄진점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "219": {
+   "menu": "반올림고구마 L",
+   "restaurant": "반올림피자 테크노신탄진점",
+   "dish_class": "감자튀김",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"감자튀김\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "220": {
+   "menu": "포테이토 L",
+   "restaurant": "반올림피자 테크노신탄진점",
+   "dish_class": "감자튀김",
+   "group": "사이드",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"감자튀김\",\"group\":\"사이드\",\"is_set\":false}"
+  },
+  "221": {
+   "menu": "콤비네이션 L",
+   "restaurant": "반올림피자 테크노신탄진점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "222": {
+   "menu": "콤비네이션피자",
+   "restaurant": "피자먹다 관평송강점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "223": {
+   "menu": "혼자먹다",
+   "restaurant": "피자먹다 관평송강점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "224": {
+   "menu": "골든스위트불고기피자",
+   "restaurant": "피자먹다 관평송강점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "225": {
+   "menu": "골든바삭포테이토베이컨",
+   "restaurant": "피자먹다 관평송강점",
+   "dish_class": "감자튀김",
+   "group": "사이드",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"감자튀김\",\"group\":\"사이드\",\"is_set\":false}"
+  },
+  "226": {
+   "menu": "플래터 A",
+   "restaurant": "피자먹다 관평송강점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "227": {
+   "menu": "피자만 3판",
+   "restaurant": "피자먹다 관평송강점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "228": {
+   "menu": "둘이먹다",
+   "restaurant": "피자먹다 관평송강점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "229": {
+   "menu": "윙봉세트",
+   "restaurant": "60계치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "230": {
+   "menu": "쯔란윙봉 24조각",
+   "restaurant": "60계치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "231": {
+   "menu": "윙봉다리 콤보",
+   "restaurant": "60계치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "232": {
+   "menu": "윙봉다리 후라이드반 맛선택반",
+   "restaurant": "60계치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "233": {
+   "menu": "윙봉다리 콤보 반반",
+   "restaurant": "60계치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "234": {
+   "menu": "멘보샤 엔 순살",
+   "restaurant": "60계치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "235": {
+   "menu": "허니콤보",
+   "restaurant": "교촌치킨 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "236": {
+   "menu": "파티세트 두마리",
+   "restaurant": "호식이두마리치킨 관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "237": {
+   "menu": "4인 패밀리세트",
+   "restaurant": "호식이두마리치킨 관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "238": {
+   "menu": "후라이드치킨",
+   "restaurant": "호식이두마리치킨 관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "239": {
+   "menu": "양념치킨",
+   "restaurant": "호식이두마리치킨 관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "240": {
+   "menu": "간장치킨",
+   "restaurant": "호식이두마리치킨 관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "241": {
+   "menu": "수라깐풍(쫀득안심)",
+   "restaurant": "호식이두마리치킨 관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "242": {
+   "menu": "수제 켄터키치킨",
+   "restaurant": "94번가 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "243": {
+   "menu": "양념 켄터키치킨",
+   "restaurant": "94번가 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "244": {
+   "menu": "순살 크리스피",
+   "restaurant": "94번가 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "245": {
+   "menu": "핫레드 바베큐",
+   "restaurant": "94번가 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "246": {
+   "menu": "남도식 한상족발 소",
+   "restaurant": "완미족발 대전관평점",
+   "dish_class": "족발",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"족발\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "247": {
+   "menu": "남도식 한상족발 중",
+   "restaurant": "완미족발 대전관평점",
+   "dish_class": "족발",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"족발\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "248": {
+   "menu": "남도식 한상족발 대",
+   "restaurant": "완미족발 대전관평점",
+   "dish_class": "족발",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"족발\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "249": {
+   "menu": "한상 보쌈 소",
+   "restaurant": "완미족발 대전관평점",
+   "dish_class": "보쌈",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"보쌈\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "250": {
+   "menu": "모듬초밥 10pcs",
+   "restaurant": "서정초밥",
+   "dish_class": "초밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"초밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "251": {
+   "menu": "서정초밥 12pcs",
+   "restaurant": "서정초밥",
+   "dish_class": "초밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"초밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "252": {
+   "menu": "광어초밥 10pcs",
+   "restaurant": "서정초밥",
+   "dish_class": "초밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"초밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "253": {
+   "menu": "연어초밥 10pcs",
+   "restaurant": "서정초밥",
+   "dish_class": "초밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"초밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "254": {
+   "menu": "시부야 소바정식",
+   "restaurant": "나마미 돈카츠",
+   "dish_class": "정식",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"정식\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "255": {
+   "menu": "롯폰기 돈카츠",
+   "restaurant": "나마미 돈카츠",
+   "dish_class": "돈카츠",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"돈카츠\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "256": {
+   "menu": "치즈 롤카츠",
+   "restaurant": "나마미 돈카츠",
+   "dish_class": "돈카츠",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"돈카츠\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "257": {
+   "menu": "연어초밥 12pcs",
+   "restaurant": "나마미 돈카츠",
+   "dish_class": "초밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"초밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "258": {
+   "menu": "나마미 돈카츠",
+   "restaurant": "나마미 돈카츠",
+   "dish_class": "돈카츠",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"돈카츠\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "259": {
+   "menu": "로스카츠",
+   "restaurant": "나마미 돈카츠",
+   "dish_class": "카츠",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"카츠\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "260": {
+   "menu": "등심카츠",
+   "restaurant": "화랑",
+   "dish_class": "카츠",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"카츠\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "261": {
+   "menu": "안심카츠",
+   "restaurant": "화랑",
+   "dish_class": "카츠",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"카츠\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "262": {
+   "menu": "치즈돈카츠",
+   "restaurant": "화랑",
+   "dish_class": "돈카츠",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"돈카츠\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "263": {
+   "menu": "새우튀김",
+   "restaurant": "화랑",
+   "dish_class": "감자튀김",
+   "group": "사이드",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"감자튀김\",\"group\":\"사이드\",\"is_set\":false}"
+  },
+  "264": {
+   "menu": "이비가짬뽕",
+   "restaurant": "이비가짬뽕 대전테크노점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "265": {
+   "menu": "백짬뽕",
+   "restaurant": "이비가짬뽕 대전테크노점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "266": {
+   "menu": "한우짜장",
+   "restaurant": "이비가짬뽕 대전테크노점",
+   "dish_class": "짜장면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짜장면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "267": {
+   "menu": "고기짬뽕",
+   "restaurant": "이비가짬뽕 대전테크노점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "268": {
+   "menu": "우삼겹짬뽕",
+   "restaurant": "이비가짬뽕 대전테크노점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "269": {
+   "menu": "탕수육 소",
+   "restaurant": "이비가짬뽕 대전테크노점",
+   "dish_class": "탕수육",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"탕수육\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "270": {
+   "menu": "마라탕 100g",
+   "restaurant": "마라공방 대전관평점",
+   "dish_class": "탕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"탕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "271": {
+   "menu": "마라샹궈 100g",
+   "restaurant": "마라공방 대전관평점",
+   "dish_class": "중국요리",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"중국요리\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "272": {
+   "menu": "꿔바로우 소",
+   "restaurant": "마라공방 대전관평점",
+   "dish_class": "면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "273": {
+   "menu": "셀프 마라탕 1인분",
+   "restaurant": "탕화쿵푸마라탕 관평점",
+   "dish_class": "탕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"탕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "274": {
+   "menu": "셀프 마라탕 2~3인분",
+   "restaurant": "탕화쿵푸마라탕 관평점",
+   "dish_class": "탕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"탕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "275": {
+   "menu": "귀차니즘 마라탕 2~3인분",
+   "restaurant": "탕화쿵푸마라탕 관평점",
+   "dish_class": "마라탕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"마라탕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "276": {
+   "menu": "귀차니즘 마라샹궈 소",
+   "restaurant": "탕화쿵푸마라탕 관평점",
+   "dish_class": "마라탕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"마라탕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "277": {
+   "menu": "계란볶음밥",
+   "restaurant": "탕화쿵푸마라탕 관평점",
+   "dish_class": "볶음밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"볶음밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "278": {
+   "menu": "꿔바로우 소",
+   "restaurant": "탕화쿵푸마라탕 관평점",
+   "dish_class": "탕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"탕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "279": {
+   "menu": "곤드레 정식",
+   "restaurant": "정선 산들 곤드레밥",
+   "dish_class": "정식",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"정식\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "280": {
+   "menu": "제육밥상",
+   "restaurant": "정선 산들 곤드레밥",
+   "dish_class": "밥상",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"밥상\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "281": {
+   "menu": "곤드레 밥상",
+   "restaurant": "정선 산들 곤드레밥",
+   "dish_class": "한식",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"한식\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "282": {
+   "menu": "갈치조림정식",
+   "restaurant": "정선 산들 곤드레밥",
+   "dish_class": "정식",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"정식\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "283": {
+   "menu": "직화뼈구이 2인",
+   "restaurant": "조프로 뼈구이 관평점",
+   "dish_class": "뼈구이",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"뼈구이\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "284": {
+   "menu": "감자탕 2인",
+   "restaurant": "조프로 뼈구이 관평점",
+   "dish_class": "탕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"탕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "285": {
+   "menu": "뼈해장국",
+   "restaurant": "조프로 뼈구이 관평점",
+   "dish_class": "국",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "286": {
+   "menu": "셀프 주먹밥",
+   "restaurant": "조프로 뼈구이 관평점",
+   "dish_class": "주먹밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"주먹밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "287": {
+   "menu": "고등어구이",
+   "restaurant": "시골촌 대전관평점",
+   "dish_class": "구이",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"구이\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "288": {
+   "menu": "동태탕과 명태내장탕",
+   "restaurant": "시골촌 대전관평점",
+   "dish_class": "탕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"탕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "289": {
+   "menu": "한우 함박스테이크 토네이도소세지",
+   "restaurant": "한솥도시락 대전관평점",
+   "dish_class": "스테이크",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"스테이크\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "290": {
+   "menu": "해바라기",
+   "restaurant": "한솥도시락 대전관평점",
+   "dish_class": "도시락",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"도시락\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "291": {
+   "menu": "소불고기 감초고추장 비빔밥",
+   "restaurant": "한솥도시락 대전관평점",
+   "dish_class": "비빔밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"비빔밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "292": {
+   "menu": "빅 제육 많이 덮밥",
+   "restaurant": "한솥도시락 대전관평점",
+   "dish_class": "덮밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"덮밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "293": {
+   "menu": "돈까스도련님",
+   "restaurant": "한솥도시락 대전관평점",
+   "dish_class": "돈까스",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"돈까스\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "294": {
+   "menu": "전복버터구이 6마리",
+   "restaurant": "시골길 관평점",
+   "dish_class": "구이",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"구이\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "295": {
+   "menu": "낙지볶음 세트(방문 후기 가격)",
+   "restaurant": "시골길 관평점",
+   "dish_class": "볶음",
+   "group": "식사",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"볶음\",\"group\":\"식사\",\"is_set\":true}"
+  },
+  "296": {
+   "menu": "시그니처 새우파스타 샐러드",
+   "restaurant": "프롬보울",
+   "dish_class": "샐러드",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"샐러드\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "297": {
+   "menu": "오리엔탈 소불고기 포케",
+   "restaurant": "프롬보울",
+   "dish_class": "포케",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"포케\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "298": {
+   "menu": "발사믹 닭가슴살 포케",
+   "restaurant": "프롬보울",
+   "dish_class": "포케",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"포케\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "299": {
+   "menu": "명란 아보카도 포케",
+   "restaurant": "프롬보울",
+   "dish_class": "포케",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"포케\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "300": {
+   "menu": "스테이크&치즈",
+   "restaurant": "써브웨이 대전관평점",
+   "dish_class": "샌드위치",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"샌드위치\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "301": {
+   "menu": "로티세리 치킨",
+   "restaurant": "써브웨이 대전관평점",
+   "dish_class": "치킨",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"치킨\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "302": {
+   "menu": "에그마요",
+   "restaurant": "써브웨이 대전관평점",
+   "dish_class": "샌드위치",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"샌드위치\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "303": {
+   "menu": "봉골레",
+   "restaurant": "롤링파스타 대전관평점",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "304": {
+   "menu": "불닭 크림 파스타",
+   "restaurant": "롤링파스타 대전관평점",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "305": {
+   "menu": "불닭 토마토 파스타",
+   "restaurant": "롤링파스타 대전관평점",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "306": {
+   "menu": "리코타치즈 샐러드",
+   "restaurant": "롤링파스타 대전관평점",
+   "dish_class": "샐러드",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"샐러드\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "307": {
+   "menu": "K-불고기피자",
+   "restaurant": "롤링파스타 대전관평점",
+   "dish_class": "피자",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"피자\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "308": {
+   "menu": "파브리의 페페파스타",
+   "restaurant": "롤링파스타 대전관평점",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "309": {
+   "menu": "아메리카노(테이크아웃)",
+   "restaurant": "모리스커피 관평점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "310": {
+   "menu": "카페라떼(테이크아웃)",
+   "restaurant": "모리스커피 관평점",
+   "dish_class": "카페라떼",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"카페라떼\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "311": {
+   "menu": "아메리카노 ICE",
+   "restaurant": "엑스트라커피 테크노관평점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "312": {
+   "menu": "아메리카노 HOT",
+   "restaurant": "엑스트라커피 테크노관평점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "313": {
+   "menu": "나가사키 카스테라",
+   "restaurant": "엑스트라커피 테크노관평점",
+   "dish_class": "케이크",
+   "group": "디저트",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"케이크\",\"group\":\"디저트\",\"is_set\":false}"
+  },
+  "314": {
+   "menu": "쿠키앤크림 프라페",
+   "restaurant": "엑스트라커피 테크노관평점",
+   "dish_class": "프라페",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"프라페\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "315": {
+   "menu": "바닐라 쉐이크",
+   "restaurant": "엑스트라커피 테크노관평점",
+   "dish_class": "쉐이크",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"쉐이크\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "316": {
+   "menu": "소금빵",
+   "restaurant": "엑스트라커피 테크노관평점",
+   "dish_class": "소금빵",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"소금빵\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "317": {
+   "menu": "아메리카노",
+   "restaurant": "아더카페",
+   "dish_class": "커피",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"커피\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "318": {
+   "menu": "요거트 아이스크림",
+   "restaurant": "빽다방 대전관평중점",
+   "dish_class": "아이스크림",
+   "group": "디저트",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아이스크림\",\"group\":\"디저트\",\"is_set\":false}"
+  },
+  "319": {
+   "menu": "아이스티샷추가",
+   "restaurant": "빽다방 대전관평중점",
+   "dish_class": "아이스티",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아이스티\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "320": {
+   "menu": "바닐라커피빽스치노",
+   "restaurant": "빽다방 대전관평중점",
+   "dish_class": "커피",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"커피\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "321": {
+   "menu": "디카페인 콜드브루",
+   "restaurant": "빽다방 대전관평중점",
+   "dish_class": "콜드브루",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"콜드브루\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "322": {
+   "menu": "아메리카노 HOT",
+   "restaurant": "빽다방 대전한신에스메카점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "323": {
+   "menu": "아메리카노 ICED",
+   "restaurant": "빽다방 대전한신에스메카점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "324": {
+   "menu": "아이스티샷추가",
+   "restaurant": "빽다방 대전한신에스메카점",
+   "dish_class": "아이스티",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아이스티\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "325": {
+   "menu": "카페라떼",
+   "restaurant": "빽다방 대전한신에스메카점",
+   "dish_class": "카페라떼",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"카페라떼\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "326": {
+   "menu": "사라다빵",
+   "restaurant": "빽다방 대전한신에스메카점",
+   "dish_class": "빵",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"빵\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "327": {
+   "menu": "원조커피",
+   "restaurant": "빽다방 대전한신에스메카점",
+   "dish_class": "커피",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"커피\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "328": {
+   "menu": "아메리카노(후기 가격)",
+   "restaurant": "텐퍼센트커피 대전관평테크노밸리점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "329": {
+   "menu": "아메리카노(매장 공개 가격)",
+   "restaurant": "떠기다방 대전관평점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "330": {
+   "menu": "브라운 헤이즐넛 아메리카노",
+   "restaurant": "떠기다방 대전관평점",
+   "dish_class": "아메리카노",
+   "group": "음료",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"아메리카노\",\"group\":\"음료\",\"is_set\":false}"
+  },
+  "331": {
+   "menu": "쌀떡볶이",
+   "restaurant": "대박푸드",
+   "dish_class": "떡볶이",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "332": {
+   "menu": "어묵",
+   "restaurant": "대박푸드",
+   "dish_class": "어묵",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"어묵\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "333": {
+   "menu": "염통꼬치 10개",
+   "restaurant": "대박푸드",
+   "dish_class": "꼬치",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"꼬치\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "334": {
+   "menu": "닭꼬치",
+   "restaurant": "대박푸드",
+   "dish_class": "닭꼬치",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"닭꼬치\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "335": {
+   "menu": "마라떡볶이",
+   "restaurant": "동대문 엽기떡볶이 테크노밸리점",
+   "dish_class": "떡볶이",
+   "group": "분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"분식\",\"is_set\":false}"
+  },
+  "336": {
+   "menu": "엽기메뉴",
+   "restaurant": "동대문 엽기떡볶이 테크노밸리점",
+   "dish_class": "떡볶이",
+   "group": "분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"분식\",\"is_set\":false}"
+  },
+  "337": {
+   "menu": "주먹김밥",
+   "restaurant": "동대문 엽기떡볶이 테크노밸리점",
+   "dish_class": "김밥",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"김밥\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "338": {
+   "menu": "계란찜",
+   "restaurant": "동대문 엽기떡볶이 테크노밸리점",
+   "dish_class": "계란찜",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"계란찜\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "339": {
+   "menu": "순대",
+   "restaurant": "동대문 엽기떡볶이 테크노밸리점",
+   "dish_class": "떡볶이",
+   "group": "분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"분식\",\"is_set\":false}"
+  },
+  "340": {
+   "menu": "오뎅튀김 15개",
+   "restaurant": "동대문 엽기떡볶이 테크노밸리점",
+   "dish_class": "감자튀김",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"감자튀김\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "341": {
+   "menu": "로제메뉴",
+   "restaurant": "동대문 엽기떡볶이 테크노밸리점",
+   "dish_class": "떡볶이",
+   "group": "분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"분식\",\"is_set\":false}"
+  },
+  "342": {
+   "menu": "베스트세트",
+   "restaurant": "동대문 엽기떡볶이 테크노밸리점",
+   "dish_class": "떡볶이",
+   "group": "분식",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"분식\",\"is_set\":true}"
+  },
+  "343": {
+   "menu": "롤링김밥",
+   "restaurant": "롤링라이스 대전관평점",
+   "dish_class": "김밥",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"김밥\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "344": {
+   "menu": "베이비롤세트 3줄",
+   "restaurant": "롤링라이스 대전관평점",
+   "dish_class": "롤",
+   "group": "간식·분식",
+   "is_set": true,
+   "raw": "{\"dish_class\":\"롤\",\"group\":\"간식·분식\",\"is_set\":true}"
+  },
+  "345": {
+   "menu": "소불고기김밥",
+   "restaurant": "롤링라이스 대전관평점",
+   "dish_class": "김밥",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"김밥\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "346": {
+   "menu": "통새우튀김김밥",
+   "restaurant": "롤링라이스 대전관평점",
+   "dish_class": "김밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"김밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "347": {
+   "menu": "와사비참치김밥",
+   "restaurant": "롤링라이스 대전관평점",
+   "dish_class": "김밥",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"김밥\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "348": {
+   "menu": "롤링떡볶이",
+   "restaurant": "롤링라이스 대전관평점",
+   "dish_class": "떡볶이",
+   "group": "분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"분식\",\"is_set\":false}"
+  },
+  "349": {
+   "menu": "매운국물떡볶이",
+   "restaurant": "롤링라이스 대전관평점",
+   "dish_class": "떡볶이",
+   "group": "분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"분식\",\"is_set\":false}"
+  },
+  "350": {
+   "menu": "찰순대",
+   "restaurant": "롤링라이스 대전관평점",
+   "dish_class": "분식",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"분식\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "351": {
+   "menu": "역전꼬마김밥 5줄",
+   "restaurant": "1989역전꼬마김밥 관평점",
+   "dish_class": "김밥",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"김밥\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "352": {
+   "menu": "역전꼬마김밥 10줄",
+   "restaurant": "1989역전꼬마김밥 관평점",
+   "dish_class": "김밥",
+   "group": "간식·분식",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"김밥\",\"group\":\"간식·분식\",\"is_set\":false}"
+  },
+  "353": {
+   "menu": "떡만두국",
+   "restaurant": "1989역전꼬마김밥 관평점",
+   "dish_class": "국밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"국밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "354": {
+   "menu": "국물떡볶이",
+   "restaurant": "1989역전꼬마김밥 관평점",
+   "dish_class": "떡볶이",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "355": {
+   "menu": "국물어묵떡볶이",
+   "restaurant": "1989역전꼬마김밥 관평점",
+   "dish_class": "떡볶이",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"떡볶이\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "356": {
+   "menu": "하랑짜장",
+   "restaurant": "하랑",
+   "dish_class": "짜장면",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짜장면\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "357": {
+   "menu": "하랑짬뽕",
+   "restaurant": "하랑",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "358": {
+   "menu": "차돌짬뽕",
+   "restaurant": "하랑",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "359": {
+   "menu": "유린기",
+   "restaurant": "하랑",
+   "dish_class": "중국요리",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"중국요리\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "360": {
+   "menu": "칠리중새우",
+   "restaurant": "하랑",
+   "dish_class": "중국요리",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"중국요리\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "361": {
+   "menu": "잡채밥",
+   "restaurant": "하랑",
+   "dish_class": "밥",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"밥\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "362": {
+   "menu": "짬뽕",
+   "restaurant": "짬뽕관 대전관평점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "363": {
+   "menu": "순두부짬뽕",
+   "restaurant": "짬뽕관 대전관평점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "364": {
+   "menu": "차슈짬뽕",
+   "restaurant": "짬뽕관 대전관평점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "365": {
+   "menu": "차돌짬뽕",
+   "restaurant": "짬뽕관 대전관평점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "366": {
+   "menu": "마라짬뽕",
+   "restaurant": "짬뽕관 대전관평점",
+   "dish_class": "짬뽕",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"짬뽕\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "367": {
+   "menu": "오믈렛 브런치",
+   "restaurant": "이룰 관평점",
+   "dish_class": "브런치",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"브런치\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "368": {
+   "menu": "치즈라구파스타",
+   "restaurant": "이룰 관평점",
+   "dish_class": "파스타",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"파스타\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "369": {
+   "menu": "목살필라프",
+   "restaurant": "이룰 관평점",
+   "dish_class": "필라프",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"필라프\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "370": {
+   "menu": "베이컨말이 브런치",
+   "restaurant": "이룰 관평점",
+   "dish_class": "브런치",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"브런치\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "371": {
+   "menu": "병규돈가스",
+   "restaurant": "병규돈까스",
+   "dish_class": "돈까스",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"돈까스\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "372": {
+   "menu": "병규 매운돈가스",
+   "restaurant": "병규돈까스",
+   "dish_class": "돈까스",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"돈까스\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "373": {
+   "menu": "사누끼우동",
+   "restaurant": "병규돈까스",
+   "dish_class": "우동",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"우동\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "374": {
+   "menu": "해물볶음우동",
+   "restaurant": "병규돈까스",
+   "dish_class": "우동",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"우동\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "375": {
+   "menu": "피자롤가스",
+   "restaurant": "병규돈까스",
+   "dish_class": "롤가스",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"롤가스\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "376": {
+   "menu": "히레가스",
+   "restaurant": "병규돈까스",
+   "dish_class": "돈까스",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"돈까스\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "377": {
+   "menu": "흰죽",
+   "restaurant": "본죽&비빔밥 대덕테크노밸리점",
+   "dish_class": "죽",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"죽\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "378": {
+   "menu": "7가지야채죽",
+   "restaurant": "본죽&비빔밥 대덕테크노밸리점",
+   "dish_class": "죽",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"죽\",\"group\":\"식사\",\"is_set\":false}"
+  },
+  "379": {
+   "menu": "쇠고기야채죽",
+   "restaurant": "본죽&비빔밥 대덕테크노밸리점",
+   "dish_class": "죽",
+   "group": "식사",
+   "is_set": false,
+   "raw": "{\"dish_class\":\"죽\",\"group\":\"식사\",\"is_set\":false}"
+  }
+ }
+}

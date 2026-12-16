@@ -1,0 +1,212 @@
+{
+ "n_menus": 379,
+ "train_concepts": 72,
+ "val_concepts": 10,
+ "test_concepts": 73,
+ "by_k": {
+  "20": {
+   "14b_calls_per_concept": 20,
+   "speedup_vs_full_judge": 18.9,
+   "observed_only_random_rest": {
+    "spearman_unobserved": -0.001,
+    "ndcg@10": 0.58,
+    "recall10@40": 0.13
+   },
+   "e5_knn_propagation": {
+    "spearman_unobserved": 0.341,
+    "ndcg@10": 0.667,
+    "recall10@40": 0.286
+   },
+   "mlp_no_graph": {
+    "mean": {
+     "spearman_unobserved": 0.345,
+     "ndcg@10": 0.635,
+     "recall10@40": 0.266
+    },
+    "runs": [
+     {
+      "spearman_unobserved": 0.355,
+      "ndcg@10": 0.647,
+      "recall10@40": 0.259,
+      "ms": 4.2
+     },
+     {
+      "spearman_unobserved": 0.32,
+      "ndcg@10": 0.636,
+      "recall10@40": 0.255,
+      "ms": 4.7
+     },
+     {
+      "spearman_unobserved": 0.359,
+      "ndcg@10": 0.621,
+      "recall10@40": 0.284,
+      "ms": 4.7
+     }
+    ]
+   },
+   "gnn_relational_sage": {
+    "mean": {
+     "spearman_unobserved": 0.417,
+     "ndcg@10": 0.652,
+     "recall10@40": 0.341
+    },
+    "runs": [
+     {
+      "spearman_unobserved": 0.421,
+      "ndcg@10": 0.656,
+      "recall10@40": 0.329,
+      "ms": 5.2
+     },
+     {
+      "spearman_unobserved": 0.415,
+      "ndcg@10": 0.649,
+      "recall10@40": 0.352,
+      "ms": 5.1
+     },
+     {
+      "spearman_unobserved": 0.415,
+      "ndcg@10": 0.651,
+      "recall10@40": 0.341,
+      "ms": 5.2
+     }
+    ]
+   }
+  },
+  "30": {
+   "14b_calls_per_concept": 30,
+   "speedup_vs_full_judge": 12.6,
+   "observed_only_random_rest": {
+    "spearman_unobserved": -0.001,
+    "ndcg@10": 0.669,
+    "recall10@40": 0.14
+   },
+   "e5_knn_propagation": {
+    "spearman_unobserved": 0.381,
+    "ndcg@10": 0.711,
+    "recall10@40": 0.299
+   },
+   "mlp_no_graph": {
+    "mean": {
+     "spearman_unobserved": 0.347,
+     "ndcg@10": 0.688,
+     "recall10@40": 0.289
+    },
+    "runs": [
+     {
+      "spearman_unobserved": 0.357,
+      "ndcg@10": 0.7,
+      "recall10@40": 0.281,
+      "ms": 2.9
+     },
+     {
+      "spearman_unobserved": 0.322,
+      "ndcg@10": 0.687,
+      "recall10@40": 0.284,
+      "ms": 4.7
+     },
+     {
+      "spearman_unobserved": 0.362,
+      "ndcg@10": 0.676,
+      "recall10@40": 0.303,
+      "ms": 4.7
+     }
+    ]
+   },
+   "gnn_relational_sage": {
+    "mean": {
+     "spearman_unobserved": 0.433,
+     "ndcg@10": 0.702,
+     "recall10@40": 0.357
+    },
+    "runs": [
+     {
+      "spearman_unobserved": 0.438,
+      "ndcg@10": 0.707,
+      "recall10@40": 0.345,
+      "ms": 3.2
+     },
+     {
+      "spearman_unobserved": 0.43,
+      "ndcg@10": 0.696,
+      "recall10@40": 0.362,
+      "ms": 5.1
+     },
+     {
+      "spearman_unobserved": 0.431,
+      "ndcg@10": 0.703,
+      "recall10@40": 0.364,
+      "ms": 5.1
+     }
+    ]
+   }
+  },
+  "50": {
+   "14b_calls_per_concept": 50,
+   "speedup_vs_full_judge": 7.6,
+   "observed_only_random_rest": {
+    "spearman_unobserved": -0.001,
+    "ndcg@10": 0.758,
+    "recall10@40": 0.163
+   },
+   "e5_knn_propagation": {
+    "spearman_unobserved": 0.451,
+    "ndcg@10": 0.777,
+    "recall10@40": 0.384
+   },
+   "mlp_no_graph": {
+    "mean": {
+     "spearman_unobserved": 0.351,
+     "ndcg@10": 0.746,
+     "recall10@40": 0.316
+    },
+    "runs": [
+     {
+      "spearman_unobserved": 0.362,
+      "ndcg@10": 0.766,
+      "recall10@40": 0.303,
+      "ms": 4.9
+     },
+     {
+      "spearman_unobserved": 0.326,
+      "ndcg@10": 0.745,
+      "recall10@40": 0.312,
+      "ms": 4.7
+     },
+     {
+      "spearman_unobserved": 0.366,
+      "ndcg@10": 0.727,
+      "recall10@40": 0.334,
+      "ms": 4.6
+     }
+    ]
+   },
+   "gnn_relational_sage": {
+    "mean": {
+     "spearman_unobserved": 0.457,
+     "ndcg@10": 0.755,
+     "recall10@40": 0.424
+    },
+    "runs": [
+     {
+      "spearman_unobserved": 0.462,
+      "ndcg@10": 0.767,
+      "recall10@40": 0.414,
+      "ms": 5.2
+     },
+     {
+      "spearman_unobserved": 0.454,
+      "ndcg@10": 0.744,
+      "recall10@40": 0.43,
+      "ms": 5.3
+     },
+     {
+      "spearman_unobserved": 0.455,
+      "ndcg@10": 0.754,
+      "recall10@40": 0.429,
+      "ms": 5.2
+     }
+    ]
+   }
+  }
+ }
+}

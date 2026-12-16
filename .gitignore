@@ -1,0 +1,26 @@
+# Local models and trained adapters are large; download or link them separately.
+/models/*
+!/models/.gitkeep
+
+# Environments, generated files, and editor state.
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+experiment_app/.dart_tool/
+experiment_app/.flutter-plugins*
+experiment_app/build/
+experiment_app/coverage/
+
+# Request and participant data, including caches that may contain user text.
+*.log
+/data/judge_cache_v5.jsonl
+/data/public_v5_requests.jsonl
+/data/experiment_logs/
+/data/private/
+/experiment_app/assets/*.local.json
+/logs/
