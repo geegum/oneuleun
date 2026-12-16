@@ -125,7 +125,22 @@ flutter analyze
 
 `train_planner_lora.py`는 `data/planner_lora_v2`를 사용해 QLoRA 어댑터를 학습합니다. `train_gnn_v2.py`는 포함된 개념 라벨을 사용합니다. 학습에는 별도의 GPU 시간과 메모리가 필요하며, 생성된 모델은 `models/`에서 Git으로 추적하지 않습니다. `data/planner_lora_v1`의 기존 실험은 해석 지표가 개선됐지만 최종 추천 품질의 개선은 확인되지 않았고, v2 데이터는 별도 검증이 필요합니다.
 
-선택적으로 LoRA를 사용하려면 어댑터 경로를 `PLANNER_ADAPTER`에 지정하고 API 요청에서 `use_lora: true`를 사용하세요. 현재 기본 웹 화면에는 모델 전환 버튼을 노출하지 않습니다.
+### 학습된 LoRA 어댑터 사용
+
+`data/planner_lora_v1`로 학습한 요청 해석기 어댑터(3에폭, 약 257MB)는 용량 때문에 Git 대신 [Releases](https://github.com/geegum/oneuleun/releases/tag/planner-lora-v1)에 첨부돼 있습니다. 저장소 권한이 있는 계정으로 `gh`에 로그인한 뒤 프로젝트 루트에서 실행하세요.
+
+```bash
+gh release download planner-lora-v1 -R geegum/oneuleun -p planner-lora-v1-epoch3.zip -D models
+unzip models/planner-lora-v1-epoch3.zip -d models
+```
+
+압축을 풀면 `models/planner-lora-v1/epoch3`에 놓입니다. 서버는 `PLANNER_ADAPTER`가 지정됐을 때만 어댑터를 불러옵니다.
+
+```bash
+PLANNER_ADAPTER="$(pwd)/models/planner-lora-v1/epoch3" ./run.sh
+```
+
+어댑터를 불러와도 API 요청에서 `use_lora: true`를 보낼 때만 사용되며, 현재 기본 웹 화면에는 모델 전환 버튼을 노출하지 않습니다.
 
 프로젝트 자체 코드의 라이선스는 아직 지정하지 않았습니다. 공개 배포 전에 팀이 선택한 라이선스를 별도로 추가하세요.
 
