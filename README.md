@@ -7,7 +7,7 @@
 - **Flutter 웹:** 조건 선택, 대화, 추천 결과와 메뉴 비교, 모의 장바구니.
 - **Python 서버:** 대화 및 추천 API, 카탈로그 필터, Qwen3-14B 4비트 모델.
 - **GNN:** 일부 메뉴에 대한 Qwen 점수를 바탕으로 나머지 메뉴의 점수를 추정한 뒤, 유망 후보를 다시 Qwen으로 확인합니다. 체크포인트는 `data/gnn_v1/gnn_v2_completion.pt`에 포함돼 있습니다.
-- **QLoRA 실험:** 요청 해석기의 학습·평가 코드와 데이터 초안을 포함합니다. 기본 서비스는 LoRA를 사용하지 않습니다.
+- **QLoRA 요청 해석기:** 요청 해석기의 학습·평가 코드와 데이터 초안을 포함합니다. 기본 서비스는 학습된 LoRA 해석기를 사용합니다.
 
 ```text
 대화·조건 선택 → Qwen 요청 해석 → 메뉴 필터 → Qwen + GNN 채점 → 메뉴 비교
@@ -127,20 +127,20 @@ flutter analyze
 
 ### 학습된 LoRA 어댑터 사용
 
-`data/planner_lora_v1`로 학습한 요청 해석기 어댑터(3에폭, 약 257MB)는 용량 때문에 Git 대신 [Releases](https://github.com/geegum/oneuleun/releases/tag/planner-lora-v1)에 첨부돼 있습니다. 저장소 권한이 있는 계정으로 `gh`에 로그인한 뒤 프로젝트 루트에서 실행하세요.
+`data/planner_lora_v1`로 학습한 요청 해석기 어댑터(3에폭, 약 257MB)는 용량 때문에 Git 대신 [Releases](https://github.com/geegum/oneuleun/releases/tag/planner-lora-v1)에 첨부돼 있습니다. 프로젝트 루트에서 실행하세요.
 
 ```bash
 gh release download planner-lora-v1 -R geegum/oneuleun -p planner-lora-v1-epoch3.zip -D models
 unzip models/planner-lora-v1-epoch3.zip -d models
 ```
 
-압축을 풀면 `models/planner-lora-v1/epoch3`에 놓입니다. 서버는 `PLANNER_ADAPTER`가 지정됐을 때만 어댑터를 불러옵니다.
+압축을 풀면 `models/planner-lora-v1/epoch3`에 놓이고, 서버가 시작할 때 자동으로 불러와 기본 해석기로 사용합니다. 다른 위치의 어댑터를 쓰려면 `PLANNER_ADAPTER`로 경로를 지정하세요.
 
 ```bash
-PLANNER_ADAPTER="$(pwd)/models/planner-lora-v1/epoch3" ./run.sh
+PLANNER_ADAPTER="/path/to/adapter" ./run.sh
 ```
 
-어댑터를 불러와도 API 요청에서 `use_lora: true`를 보낼 때만 사용되며, 현재 기본 웹 화면에는 모델 전환 버튼을 노출하지 않습니다.
+어댑터가 없으면 서버 로그에 안내를 남기고 기본 프롬프트 해석기로 동작합니다. API 요청에서 `use_lora: false`를 보내면 요청마다 기본 해석기를 쓸 수 있습니다.
 
 프로젝트 자체 코드의 라이선스는 아직 지정하지 않았습니다. 공개 배포 전에 팀이 선택한 라이선스를 별도로 추가하세요.
 

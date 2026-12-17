@@ -11,7 +11,7 @@ class RecommendationInput {
     this.partySize,
     this.budget,
     this.categories = const [],
-    this.useLora = false,
+    this.useLora = true,
     this.useGnn = true,
   });
 
@@ -20,7 +20,7 @@ class RecommendationInput {
         if (partySize case final String size) size,
         if (budget case final String limit) limit,
         ...categories,
-        if (useLora) 'LoRA',
+        if (!useLora) 'LoRA 미적용',
         if (!useGnn) 'GNN 미적용',
       ].join(' · ');
 }
