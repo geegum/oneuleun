@@ -3,9 +3,10 @@
 API:
   POST /api/recommend {query, categories?, budget?, party_size?} -> {items:[...], note} | {question, items:[]}
   GET  /api/health
-Engine: Qwen3-14B NF4. Requests can select a planner (base prompt or an optional QLoRA adapter)
+Engine: Qwen3-14B NF4. The planner uses the QLoRA adapter by default (base prompt when use_lora is false
+or the adapter is missing)
 and concept judging (GNN v2 completion or 14B on every menu). Judge/ranker use the base model.
-Extra request fields: use_lora (bool, default false), use_gnn (bool, default true), budget_min (int).
+Extra request fields: use_lora (bool, default true), use_gnn (bool, default true), budget_min (int).
 Listens on 127.0.0.1:18766 by default.
 """
 import json
@@ -28,14 +29,17 @@ PORT = int(os.environ.get('PORT', '18766'))
 WEB = Path(os.environ.get('ONEULEUN_WEB_DIR', str(ROOT / 'experiment_app/build/web'))).expanduser()
 EVIDENCE_PATH = Path(os.environ.get('ONEULEUN_EVIDENCE', str(ROOT / 'web_evidence.json'))).expanduser()
 USE_GNN = os.environ.get('USE_GNN', '1') == '1'
-ADAPTER = os.environ.get('PLANNER_ADAPTER', '')
+DEFAULT_ADAPTER = ROOT / 'models/planner-lora-v1/epoch3'
+ADAPTER = os.environ.get('PLANNER_ADAPTER', str(DEFAULT_ADAPTER) if DEFAULT_ADAPTER.is_dir() else '')
 LOG_REQUESTS = os.environ.get('LOG_REQUESTS', '0') == '1'
 FIELD = {'spicy': '매운맛', 'sweet': '단맛', 'sour': '신맛', 'salt': '짠맛', 'fatty': '기름짐', 'umami': '감칠맛',
          'temp': '온도', 'broth': '국물', 'food_type': '음식 유형', 'price_krw': '가격', 'protein': '단백질',
          'kcal': '열량', 'fat': '지방', 'carb': '탄수화물'}
 
 print('loading model...', flush=True)
-Q = Qwen(adapter=ADAPTER or None)  # adapter is only active when a request asks for it
+Q = Qwen(adapter=ADAPTER or None)  # used by default; a request can turn it off with use_lora: false
+if not Q.has_adapter:
+    print('planner LoRA adapter not found; using the base planner (see README)', flush=True)
 JUDGE = Judge(Q)
 CAT = load_catalog()
 BY_ID = {it['id']: it for it in CAT}
@@ -86,7 +90,7 @@ def make_note(r, budget, party, budget_min=None):
     return note
 
 
-def run(query, categories, budget, party, budget_min=None, use_lora=False, use_gnn=True):
+def run(query, categories, budget, party, budget_min=None, use_lora=True, use_gnn=True):
     text = query + (f' (인원: {party})' if party and party != '혼밥' else ' (혼밥)' if party == '혼밥' else '')
     cat = [it for it in CAT if (not categories or it['category'] in categories)
            and (not budget or (it['price_krw'] is not None and it['price_krw'] <= budget))
@@ -179,7 +183,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(400, {'error': '요청 길이를 확인해 주세요.'})
             body = json.loads(self.rfile.read(n))
             query, cats, budget, party = body.get('query'), body.get('categories') or [], body.get('budget'), body.get('party_size')
-            budget_min, use_lora, use_gnn = body.get('budget_min'), body.get('use_lora', False), body.get('use_gnn', True)
+            budget_min, use_lora, use_gnn = body.get('budget_min'), body.get('use_lora', True), body.get('use_gnn', True)
             messages = validate_messages(body['messages']) if 'messages' in body else None
             cutoffs = body.get('selection_cutoffs', {})
             if (not isinstance(cutoffs, dict) or any(k not in ('categories', 'budget', 'budget_min', 'party_size')
